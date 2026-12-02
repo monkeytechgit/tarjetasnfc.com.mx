@@ -134,7 +134,7 @@
     var pie = $("#carrito-pie");
     if (!cuerpo) return;
     if (!items.length) {
-      cuerpo.innerHTML = '<div class="carrito__vacio"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6"/></svg><p>Tu carrito está vacío.</p><a class="btn btn--primario" href="' + BASE + 'index.html#catalogo">Ver tarjetas</a></div>';
+      cuerpo.innerHTML = '<div class="carrito__vacio"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6"/></svg><p>Tu carrito está vacío.</p><a class="btn btn--primario" href="' + (BASE || './') + '#catalogo">Ver tarjetas</a></div>';
       pie.hidden = true;
       return;
     }

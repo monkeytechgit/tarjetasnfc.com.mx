@@ -445,10 +445,7 @@ def nodo_org():
 def nodo_sitio():
     return {"@type": "WebSite", "@id": ID_SITIO, "url": DOMINIO + "/", "name": MARCA, "alternateName": "Tarjetas NFC México",
             "description": "Tienda en línea de tarjetas NFC para reseñas y redes sociales en México.", "inLanguage": "es-MX",
-            "publisher": {"@id": ID_ORG}, "copyrightHolder": {"@id": ID_ORG}, "copyrightYear": date.today().year,
-            "potentialAction": {"@type": "SearchAction",
-                                "target": {"@type": "EntryPoint", "urlTemplate": DOMINIO + "/?q={search_term_string}"},
-                                "query-input": "required name=search_term_string"}}
+            "publisher": {"@id": ID_ORG}, "copyrightHolder": {"@id": ID_ORG}, "copyrightYear": date.today().year}
 
 
 def nodos_pagina(ruta, nombre, descripcion, migas, tipo="WebPage", imagen=None, extra=None, keywords=(), relacionados=()):
@@ -543,7 +540,7 @@ def mega_menu(base):
 
 
 def header(base, actual=""):
-    idx = base + "index.html"
+    idx = base or "./"
     cats_movil = "".join(
         '<details><summary>%s %s</summary><div>%s</div></details>' % (
             nombre, icono("abajo", 18),
@@ -560,7 +557,7 @@ def header(base, actual=""):
   <div class="contenedor">
     <nav aria-label="Enlaces rápidos">
       <a href="{base}como-funciona.html">Cómo funciona</a>
-      <a href="{base}blog/index.html">Blog</a>
+      <a href="{base}blog/">Blog</a>
       <a href="{base}envios-y-devoluciones.html">Envíos</a>
       <a href="{base}contacto.html">Contacto</a>
       <a href="tel:{TELEFONO_E164}">{TELEFONO}</a>
@@ -594,7 +591,7 @@ def header(base, actual=""):
           <a class="nav__enlace" href="{base}como-funciona.html"{' aria-current="page"' if actual == "ayuda" else ""}>Ayuda {icono("abajo", 16)}</a>
           <div class="mega mega--lista">{ayuda_enlaces}</div>
         </li>
-        <li class="nav__item"><a class="nav__enlace" href="{base}blog/index.html"{' aria-current="page"' if actual == "blog" else ""}>Blog</a></li>
+        <li class="nav__item"><a class="nav__enlace" href="{base}blog/"{' aria-current="page"' if actual == "blog" else ""}>Blog</a></li>
         <li class="nav__item"><a class="nav__enlace" href="https://wa.me/{WHATSAPP}?text={quote('Hola, me interesa un pedido de mayoreo de tarjetas NFC')}" target="_blank" rel="noopener">Mayoreo</a></li>
       </ul>
     </nav>
@@ -614,7 +611,7 @@ def header(base, actual=""):
     {cats_movil}
     <a href="{idx}#precios">Paquetes y precios</a>
     <details><summary>Ayuda {icono("abajo", 18)}</summary><div>{ayuda_enlaces}</div></details>
-    <a href="{base}blog/index.html">Blog: guías y consejos</a>
+    <a href="{base}blog/">Blog: guías y consejos</a>
     <a href="{idx}#preguntas">Preguntas frecuentes</a>
     <a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">Contacto por WhatsApp</a>
   </div>
@@ -637,7 +634,7 @@ def marquesina_lista():
 
 
 def pie(base):
-    idx = base + "index.html"
+    idx = base or "./"
     populares = "".join('<li><a href="%s%s">%s</a></li>' % (base, p["url"], escape(p["nombre"])) for p in PRODUCTOS)
     guias = "".join('<li><a href="%sblog/%s.html">%s</a></li>' % (base, a["slug"], escape(a["titulo_seo"].split(":")[0]))
                     for a in BLOG.ARTICULOS[:6])
@@ -668,13 +665,13 @@ def pie(base):
         </div>
         <div>
           <h3>Guías</h3>
-          <ul>{guias}<li><a href="{base}blog/index.html">Ver todo el blog</a></li></ul>
+          <ul>{guias}<li><a href="{base}blog/">Ver todo el blog</a></li></ul>
         </div>
         <div>
           <h3>Ayuda</h3>
           <ul>
             {''.join('<li><a href="%s%s">%s</a></li>' % (base, a, t) for a, t in AYUDA)}
-            <li><a href="{base}blog/index.html">Blog</a></li>
+            <li><a href="{base}blog/">Blog</a></li>
             <li><a href="{idx}#preguntas">Preguntas frecuentes</a></li>
             <li><a href="https://wa.me/{WHATSAPP}?text={quote('Hola, me interesa un pedido de mayoreo de tarjetas NFC')}" target="_blank" rel="noopener">Pedidos de mayoreo</a></li>
           </ul>
@@ -1149,7 +1146,7 @@ def generar_producto(p):
     prom_total = CALIFICACIONES.get(p["slug"])
     guia = GUIAS[p["slug"]]
     titulo = guia["titulo_seo"]
-    descripcion = guia["desc_seo"]
+    descripcion = guia["desc_seo"].replace("{desde}", "%s c/u" % dinero(min(pq["unidad"] for pq in PAQUETES)))
     ofertas = [{"@type": "Offer", "name": "%s – paquete de %s" % (p["nombre"], pq["nombre"]), "price": pq["precio"], "priceCurrency": "MXN",
                 "priceValidUntil": PRECIO_VALIDO, "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                 "url": url_abs, "seller": {"@id": ID_ORG},
@@ -1174,7 +1171,7 @@ def generar_producto(p):
         "offers": {"@type": "AggregateOffer", "priceCurrency": "MXN", "lowPrice": PAQUETES[0]["precio"], "highPrice": PAQUETES[-1]["precio"],
                    "offerCount": len(PAQUETES), "availability": "https://schema.org/InStock", "url": url_abs, "seller": {"@id": ID_ORG},
                    "offers": ofertas},
-        "isRelatedTo": [{"@type": "Product", "name": x["nombre"], "url": DOMINIO + "/" + x["url"]} for x in relacionados],
+        "isRelatedTo": [{"@id": DOMINIO + "/" + x["url"] + "#producto"} for x in relacionados],
     }
     if prom_total:
         producto["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": prom_total[0], "bestRating": 5, "worstRating": 1,
@@ -1207,8 +1204,8 @@ def generar_producto(p):
   <div class="contenedor">
     <nav class="migas" aria-label="Migas de pan">
       <ol>
-        <li><a href="{base}index.html">Inicio</a></li>
-        <li><a href="{base}index.html?categoria={p['cat']}#catalogo">{NOMBRE_CAT[p['cat']]}</a></li>
+        <li><a href="{base or './'}">Inicio</a></li>
+        <li><a href="{base or './'}?categoria={p['cat']}#catalogo">{NOMBRE_CAT[p['cat']]}</a></li>
         <li aria-current="page">{escape(p['nombre'])}</li>
       </ol>
     </nav>
@@ -1406,7 +1403,7 @@ def pagina_ayuda(archivo, titulo_seo, descripcion, keywords, etiqueta, h1, intro
     <div class="contenedor">
       <nav class="migas" aria-label="Migas de pan">
         <ol>
-          <li><a href="index.html">Inicio</a></li>
+          <li><a href="./">Inicio</a></li>
           <li>Ayuda</li>
           <li aria-current="page">{nombre}</li>
         </ol>
@@ -1465,7 +1462,7 @@ def generar_ayuda():
              "Tus clientes te califican en segundos: sin apps, sin buscar tu negocio y sin escribir enlaces.", ident="como-funciona")
         + caja(icono("carrito"), "Cómo hacer tu pedido",
                pasos_num("como-ordenar", PASOS_PEDIDO)
-               + '<div class="caja__botones"><a class="btn btn--primario" href="index.html#catalogo">Ordenar ahora %s</a></div>' % icono("der", 18),
+               + '<div class="caja__botones"><a class="btn btn--primario" href="./#catalogo">Ordenar ahora %s</a></div>' % icono("der", 18),
                "En cuatro pasos tienes tu tarjeta configurada y en camino.", ident="como-ordenar")
         + caja(icono("nfc"), "Qué hay dentro de tu tarjeta", (
             '<div class="caja__cuerpo"><p>Cada tarjeta TarjetasNFC combina dos tecnologías que guardan el mismo enlace:</p><ul>'
@@ -1825,7 +1822,7 @@ def seccion_blog(base, articulos, titulo="Guías para hacer crecer tu negocio", 
         <p>Consejos prácticos sobre reseñas, Google Maps, redes sociales y tecnología NFC.</p>
       </div>
       <div class="blog-rejilla">{''.join(tarjeta_blog(a, base) for a in articulos)}</div>
-      <p class="centrado"><a class="enlace-ver-mas" href="{base}blog/index.html">Ver todos los artículos {icono("der", 18)}</a></p>
+      <p class="centrado"><a class="enlace-ver-mas" href="{base}blog/">Ver todos los artículos {icono("der", 18)}</a></p>
     </div>
   </section>"""
 
@@ -1876,7 +1873,7 @@ def generar_articulo(a):
         "author": {"@type": "Organization", "@id": ID_ORG, "name": AUTOR_BLOG, "url": DOMINIO + "/"},
         "publisher": {"@id": ID_ORG},
         "about": [{"@type": "Thing", "name": k} for k in a["keywords"][:3]],
-        "mentions": [{"@type": "Product", "name": p["nombre"], "url": DOMINIO + "/" + p["url"]} for p in productos],
+        "mentions": [{"@id": DOMINIO + "/" + p["url"] + "#producto"} for p in productos],
         "citation": [{"@type": "CreativeWork", "name": t, "publisher": {"@type": "Organization", "name": e}, "url": u} for t, e, u in fuentes],
         "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".articulo__titulo", ".resumen"]},
     }
@@ -1911,12 +1908,12 @@ def generar_articulo(a):
       <div class="articulo__intro"><div class="contenedor contenedor--texto">
         <nav class="migas" aria-label="Migas de pan">
           <ol>
-            <li><a href="{base}index.html">Inicio</a></li>
-            <li><a href="index.html">Blog</a></li>
+            <li><a href="{base or './'}">Inicio</a></li>
+            <li><a href="./">Blog</a></li>
             <li aria-current="page">{escape(a['titulo'])}</li>
           </ol>
         </nav>
-        <a class="etiqueta-seccion" href="index.html?categoria={a['cat']}">{NOMBRE_CAT_BLOG[a['cat']]}</a>
+        <a class="etiqueta-seccion" href="./?categoria={a['cat']}">{NOMBRE_CAT_BLOG[a['cat']]}</a>
         <h1 class="articulo__titulo" id="titulo-articulo">{escape(a['titulo'])}</h1>
         <p class="articulo__entrada">{escape(a['descripcion'])}</p>
         <div class="articulo__meta">
@@ -2035,7 +2032,7 @@ def generar_blog():
     <div class="contenedor">
       <nav class="migas" aria-label="Migas de pan">
         <ol>
-          <li><a href="{base}index.html">Inicio</a></li>
+          <li><a href="{base or './'}">Inicio</a></li>
           <li aria-current="page">Blog</li>
         </ol>
       </nav>
@@ -2139,7 +2136,7 @@ def generar_gracias():
           <li>{icono("camion", 22)}<span>Enviamos gratis tu pedido; llega en <b>3 a 5 días hábiles</b>.</span></li>
         </ol>
         <div class="caja__botones">
-          <a class="btn btn--primario" href="index.html#catalogo">Seguir comprando {icono("der", 18)}</a>
+          <a class="btn btn--primario" href="./#catalogo">Seguir comprando {icono("der", 18)}</a>
           <a class="btn btn--contorno" href="contacto.html">Contáctanos</a>
         </div>
         <p class="caja__nota">¿Dudas con tu pedido? Escríbenos a <a href="mailto:{CORREO}">{CORREO}</a> o al <a href="tel:{TELEFONO_E164}">{TELEFONO}</a>.</p>
@@ -2168,8 +2165,8 @@ def generar_404():
         <h1 class="caja__titulo">No encontramos esta página</h1>
         <p class="caja__lead">Puede que el enlace haya cambiado. Estas son las secciones más visitadas:</p>
         <div class="caja__botones">
-          <a class="btn btn--primario" href="{base}index.html#catalogo">Ver todas las tarjetas {icono("der", 18)}</a>
-          <a class="btn btn--contorno" href="{base}blog/index.html">Ir al blog</a>
+          <a class="btn btn--primario" href="{base or './'}#catalogo">Ver todas las tarjetas {icono("der", 18)}</a>
+          <a class="btn btn--contorno" href="{base}blog/">Ir al blog</a>
           <a class="btn btn--contorno" href="{base}contacto.html">Contacto</a>
         </div>
       </div>
