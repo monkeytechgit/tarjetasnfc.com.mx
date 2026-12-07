@@ -550,6 +550,13 @@ def header(base, actual=""):
     nav_cats = "".join(
         '<li class="nav__item"><a class="nav__enlace" href="%s?categoria=%s#catalogo">%s</a></li>' % (idx, clave, nombre)
         for clave, nombre in CATEGORIAS[:3])
+    marquesina = ""
+    if actual == "tienda":
+        lista = marquesina_lista()
+        marquesina = f"""
+<div class="marquesina" aria-hidden="true">
+  <div class="marquesina__pista">{lista}{lista}</div>
+</div>"""
     return f"""
 <a class="solo-lectores" href="#contenido">Saltar al contenido</a>
 <div class="barra-anuncio">🇲🇽 ENVÍO GRATIS A TODO MÉXICO · AHORRA HASTA 64% EN PAQUETES</div>
@@ -596,10 +603,7 @@ def header(base, actual=""):
       </ul>
     </nav>
   </div>
-</header>
-<div class="marquesina" aria-hidden="true">
-  <div class="marquesina__pista">{marquesina_lista()}{marquesina_lista()}</div>
-</div>
+</header>{marquesina}
 <div class="drawer-fondo" id="drawer-fondo"></div>
 <aside class="drawer drawer--izq" id="menu-movil" aria-hidden="true" aria-label="Menú">
   <div class="drawer__cabecera">
@@ -694,17 +698,26 @@ def pie(base):
 
 def carrito_y_scripts(base):
     return f"""
-<aside class="drawer drawer--der" id="carrito" aria-hidden="true" aria-label="Carrito">
+<aside class="drawer drawer--der carrito" id="carrito" aria-hidden="true" aria-labelledby="carrito-titulo">
   <div class="drawer__cabecera">
-    <h2>Tu carrito</h2>
+    <h2 id="carrito-titulo">Tu carrito <span id="carrito-contador">(0)</span></h2>
     <button class="icono-btn" type="button" data-cerrar aria-label="Cerrar carrito">{icono("cerrar")}</button>
+  </div>
+  <div class="carrito__envio" id="carrito-envio" hidden>
+    {icono("camion", 22)} <span>Tu envío es <strong>gratis</strong> a cualquier parte de México</span>
   </div>
   <div class="drawer__cuerpo" id="carrito-items"></div>
   <div class="carrito__pie" id="carrito-pie" hidden>
-    <div class="carrito__total"><span>Total</span><span id="carrito-total">$0</span></div>
-    <p>Envío gratis incluido. Pago seguro con tarjeta procesado por Stripe.</p>
-    <button class="btn btn--primario btn--bloque" type="button" id="btn-pagar">{icono("candado", 20)} Pagar ahora</button>
-    <button class="btn-texto carrito__wa" type="button" id="btn-finalizar">¿Prefieres pedir por WhatsApp?</button>
+    <dl class="carrito__resumen">
+      <div><dt>Subtotal</dt><dd id="carrito-subtotal">$0 MXN</dd></div>
+      <div><dt>Envío</dt><dd class="carrito__gratis">Gratis</dd></div>
+      <div class="carrito__total"><dt>Total</dt><dd id="carrito-total">$0 MXN</dd></div>
+    </dl>
+    <p class="carrito__nota">Pago único, sin mensualidades.</p>
+    <button class="btn btn--bloque carrito__pagar" type="button" id="btn-pagar">{icono("candado", 20)} Finalizar compra</button>
+    <p class="carrito__seguridad">{icono("escudo", 18)} <span>Pago seguro con Stripe. Capturas tu dirección de envío en el siguiente paso.</span></p>
+    <a class="btn-texto carrito__seguir" href="{base or './'}#catalogo" data-cerrar>Seguir comprando</a>
+    <button class="btn-texto carrito__wa" type="button" id="btn-finalizar">Pedir por WhatsApp</button>
   </div>
 </aside>
 <button class="volver-arriba" type="button" aria-label="Volver arriba">{icono("arriba", 20)}</button>

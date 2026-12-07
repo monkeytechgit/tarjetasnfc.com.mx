@@ -121,6 +121,10 @@
     pintarCarrito(items);
   }
   var carrito = leerCarrito();
+  var contCarrito = $("#carrito-items");
+  var contadorCarrito = $("#carrito-contador");
+  var envioCarrito = $("#carrito-envio");
+  var pieCarrito = $("#carrito-pie");
 
   function totalCarrito(items) {
     return items.reduce(function (s, it) { return s + paquete(it.paquete).precio * it.cantidad; }, 0);
@@ -130,46 +134,56 @@
     carrito = items;
     var unidades = items.reduce(function (s, it) { return s + it.cantidad; }, 0);
     $$(".contador-carrito").forEach(function (c) { c.textContent = unidades; });
-    var cuerpo = $("#carrito-items");
-    var pie = $("#carrito-pie");
-    if (!cuerpo) return;
+    if (!contCarrito) return;
+    contadorCarrito.textContent = "(" + unidades + ")";
+    envioCarrito.hidden = pieCarrito.hidden = !items.length;
     if (!items.length) {
-      cuerpo.innerHTML = '<div class="carrito__vacio"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6"/></svg><p>Tu carrito está vacío.</p><a class="btn btn--primario" href="' + (BASE || './') + '#catalogo">Ver tarjetas</a></div>';
-      pie.hidden = true;
+      contCarrito.innerHTML = '<div class="carrito__vacio"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6"/></svg><p>Tu carrito está vacío.</p><a class="btn btn--primario" href="' + (BASE || './') + '#catalogo" data-cerrar>Ver tarjetas</a></div>';
       return;
     }
-    pie.hidden = false;
-    cuerpo.innerHTML = items.map(function (it, i) {
+    contCarrito.innerHTML = items.map(function (it, i) {
       var p = producto(it.slug);
       var pq = paquete(it.paquete);
       if (!p) return "";
       return '<div class="item-carrito">' +
-        '<img src="' + BASE + p.imagen + '" alt="" width="76" height="76">' +
-        "<div><h3>" + escapar(p.nombre) + "</h3>" +
-        '<p class="item-carrito__meta">' + escapar(pq.nombre) + (it.dato ? " · " + escapar(it.dato) : "") + "</p>" +
+        '<img src="' + BASE + p.imagen + '" alt="" width="84" height="84">' +
+        '<div class="item-carrito__detalle"><div class="item-carrito__encabezado">' +
+        "<h3>" + escapar(p.nombre) + "</h3>" +
+        '<strong class="item-carrito__precio">' + dinero(pq.precio * it.cantidad) + "</strong></div>" +
+        '<p class="item-carrito__paquete">' + escapar(pq.nombre) + "</p>" +
+        '<p class="item-carrito__meta">' + escapar(p.campo.etiqueta) + ": " + (it.dato ? escapar(it.dato) : "Por proporcionar") + "</p>" +
+        '<p class="item-carrito__meta">' + dinero(pq.precio) + " por paquete</p>" +
         '<div class="item-carrito__fila"><div class="cantidad" data-item="' + i + '">' +
         '<button type="button" data-accion="menos" aria-label="Quitar uno">−</button>' +
-        '<input type="number" value="' + it.cantidad + '" min="1" aria-label="Cantidad" readonly>' +
+        '<input type="number" value="' + it.cantidad + '" min="1" aria-label="Cantidad de paquetes" readonly>' +
         '<button type="button" data-accion="mas" aria-label="Agregar uno">+</button></div>' +
-        '<span class="item-carrito__precio">' + dinero(pq.precio * it.cantidad) + "</span></div>" +
-        '<button type="button" class="btn-texto" data-eliminar="' + i + '">Eliminar</button></div></div>';
+        '<button type="button" class="btn-texto" data-eliminar="' + i + '">Quitar</button></div></div></div>';
     }).join("");
-    $("#carrito-total").textContent = dinero(totalCarrito(items));
+    var total = dinero(totalCarrito(items));
+    $("#carrito-subtotal").textContent = total;
+    $("#carrito-total").textContent = total;
   }
 
-  var contCarrito = $("#carrito-items");
   if (contCarrito) {
     contCarrito.addEventListener("click", function (e) {
-      var btn = e.target.closest("button");
+      if (e.target.closest("[data-cerrar]")) cerrarPaneles();
+      var btn = e.target.closest("button[data-eliminar], button[data-accion]");
       if (!btn) return;
       var items = carrito.slice();
+      var foco;
       if (btn.hasAttribute("data-eliminar")) {
-        items.splice(Number(btn.getAttribute("data-eliminar")), 1);
-      } else if (btn.hasAttribute("data-accion")) {
+        var indice = Number(btn.getAttribute("data-eliminar"));
+        items.splice(indice, 1);
+        foco = '[data-eliminar="' + Math.min(indice, items.length - 1) + '"]';
+      } else {
         var i = Number(btn.parentNode.getAttribute("data-item"));
-        items[i].cantidad = Math.max(1, items[i].cantidad + (btn.getAttribute("data-accion") === "mas" ? 1 : -1));
+        var accion = btn.getAttribute("data-accion");
+        items[i].cantidad = Math.max(1, items[i].cantidad + (accion === "mas" ? 1 : -1));
+        foco = '[data-item="' + i + '"] [data-accion="' + accion + '"]';
       }
+      var conservarFoco = document.activeElement === btn;
       guardarCarrito(items);
+      if (conservarFoco) ($(foco, contCarrito) || $("[data-cerrar]", contCarrito)).focus({ preventScroll: true });
     });
   }
 

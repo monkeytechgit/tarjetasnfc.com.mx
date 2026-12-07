@@ -589,21 +589,72 @@ svg { flex-shrink: 0; }
 .centrado { text-align: center; }
 
 /* 7. CARRITO, BUSCADOR, VOLVER ARRIBA -------------------------------------- */
+.carrito {
+  --carrito-gutter: clamp(16px, 4vw, 28px);
+  --carrito-acento: #cc3d29;
+  --carrito-verde: #16743a;
+  width: min(520px, calc(100% - 12px));
+  border-radius: 0 0 0 var(--r-lg);
+  overflow: hidden;
+  visibility: hidden;
+  transition: transform .3s ease, visibility 0s linear .3s;
+}
+.carrito.abierto { visibility: visible; transition-delay: 0s; }
+.carrito .drawer__cabecera { flex: none; padding: 16px var(--carrito-gutter); }
+.carrito .drawer__cabecera h2 { font-size: clamp(1.3rem, 5vw, 1.75rem); }
+#carrito-contador { color: var(--carrito-acento); }
+.carrito .drawer__cabecera .icono-btn { flex: none; background: var(--fondo-suave); }
+.carrito .drawer__cabecera .icono-btn:hover { background: var(--borde); }
+.carrito__envio {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  padding: 12px var(--carrito-gutter); background: var(--verde-claro); color: var(--carrito-verde);
+  font-size: var(--t-sm); line-height: 1.45;
+}
+.carrito .drawer__cuerpo { min-height: 0; padding: 0 var(--carrito-gutter); overscroll-behavior: contain; }
 .carrito__vacio { text-align: center; padding: 60px 10px; color: var(--texto-suave); }
 .carrito__vacio svg { margin: 0 auto 14px; color: var(--borde-fuerte); }
-.item-carrito { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--borde); }
-.item-carrito img { width: 76px; height: 76px; border-radius: 10px; background: var(--fondo-suave); object-fit: cover; }
-.item-carrito h3 { font-size: var(--t-base); font-weight: 600; margin: 0 0 2px; }
-.item-carrito__meta { font-size: var(--t-sm); color: var(--texto-suave); margin: 0 0 8px; overflow-wrap: anywhere; }
-.item-carrito__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; }
-.item-carrito .cantidad { height: 36px; }
-.item-carrito .cantidad button { width: 32px; font-size: 1.1rem; }
-.item-carrito .cantidad input { width: 28px; font-size: var(--t-sm); }
-.item-carrito__precio { font-weight: 700; color: var(--tinta); white-space: nowrap; }
+.item-carrito {
+  display: grid; grid-template-columns: clamp(60px, 16vw, 84px) minmax(0, 1fr);
+  gap: clamp(10px, 3vw, 16px); padding: 22px 0; border-bottom: 1px solid var(--borde);
+}
+.item-carrito img { width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--r); background: var(--fondo-suave); object-fit: contain; }
+.item-carrito__encabezado { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 6px; }
+.item-carrito h3 { font-size: var(--t-base); line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
+.item-carrito__precio { color: var(--tinta); white-space: nowrap; }
+.item-carrito__paquete { font-size: var(--t-sm); font-weight: 600; margin: 0 0 3px; }
+.item-carrito__meta { font-size: var(--t-sm); line-height: 1.45; color: var(--texto-suave); margin: 0 0 4px; overflow-wrap: anywhere; }
+.item-carrito__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; }
+.item-carrito .cantidad { height: 44px; }
+.item-carrito .cantidad button { width: 38px; font-size: 1.1rem; border-radius: var(--r-pill); }
+.item-carrito .cantidad button:hover { background: var(--fondo-suave); }
+.item-carrito .cantidad input { width: 30px; font-size: var(--t-sm); }
 .btn-texto { background: none; border: 0; padding: 0; font-size: var(--t-xs); color: var(--texto-suave); text-decoration: underline; }
-.carrito__pie { border-top: 1px solid var(--borde); padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); }
-.carrito__total { display: flex; justify-content: space-between; font-weight: 700; font-size: var(--t-lg); color: var(--tinta); margin-bottom: 4px; }
-.carrito__pie p { font-size: var(--t-sm); color: var(--texto-suave); margin-bottom: 14px; }
+.item-carrito .btn-texto { font-size: var(--t-sm); padding: 8px 0; }
+.carrito__pie {
+  flex: none; border-top: 1px solid var(--borde); background: var(--fondo);
+  padding: 16px var(--carrito-gutter) calc(16px + env(safe-area-inset-bottom));
+}
+.carrito__resumen { display: grid; gap: 5px; margin: 0 0 8px; font-size: var(--t-sm); color: var(--texto-suave); }
+.carrito__resumen > div { display: flex; justify-content: space-between; gap: 12px; }
+.carrito__resumen dd { margin: 0; font-weight: 700; text-align: right; }
+.carrito__gratis { color: var(--carrito-verde); }
+.carrito__total { padding-top: 5px; font-size: var(--t-xl); font-weight: 600; color: var(--tinta); }
+.carrito__nota, .carrito__seguridad { font-size: var(--t-sm); line-height: 1.45; color: var(--texto-suave); }
+.carrito__nota { margin: 0 0 12px; }
+.carrito__pagar { border-radius: var(--r); font-weight: 700; color: #fff; background: var(--carrito-acento); }
+.carrito__pagar:hover { background: #b93220; }
+.carrito__seguridad { display: flex; align-items: flex-start; justify-content: center; gap: 6px; margin: 10px 0; text-align: center; }
+.carrito__seguridad svg { color: var(--carrito-verde); }
+.carrito__seguir, .carrito__wa { display: block; width: fit-content; margin: 0 auto; padding: 4px 0; text-align: center; }
+.carrito__seguir { font-size: var(--t-base); }
+.carrito__wa { font-size: var(--t-sm); }
+@media (max-width: 440px) {
+  .item-carrito__encabezado { flex-wrap: wrap; }
+}
+@media (max-height: 660px) {
+  .carrito { overflow-y: auto; overscroll-behavior: contain; }
+  .carrito .drawer__cuerpo { flex: 1 0 auto; overflow: visible; }
+}
 
 .buscador { position: fixed; inset: 0 0 auto 0; z-index: 110; background: #fff; box-shadow: var(--sombra-lg); padding: 20px 0 24px; transform: translateY(-105%); transition: transform .3s ease; }
 .buscador.abierto { transform: none; }
@@ -710,7 +761,6 @@ body.bloqueado { overflow: hidden; }
 }
 
 /* Pago con Stripe */
-.carrito__wa { display: block; margin: 12px auto 0; font-size: var(--t-sm); }
 .btn:disabled { opacity: .7; cursor: progress; }
 
 /* Página de gracias */
