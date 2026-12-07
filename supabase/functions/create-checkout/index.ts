@@ -21,7 +21,6 @@ function validar(items: unknown): Partida[] | string {
     if (!/^[a-z0-9-]{3,80}$/.test(slug)) return "Producto no válido.";
     if (!Number.isInteger(paquete) || paquete <= 0) return "Paquete no válido.";
     if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > MAX_CANTIDAD) return `La cantidad debe ser de 1 a ${MAX_CANTIDAD}.`;
-    if (!dato) return "Falta el enlace o dato que programaremos en tu tarjeta.";
     if (dato.length > MAX_DATO) return "El enlace es demasiado largo.";
     partidas.push({ slug, paquete, cantidad, dato });
   }
@@ -192,7 +191,7 @@ Deno.serve(async (req) => {
       }],
       phone_number_collection: { enabled: true },
       custom_text: {
-        submit: { message: "Programamos tu tarjeta con el enlace que nos diste y te contactamos por correo electrónico." },
+        submit: { message: "Si dejaste pendiente el enlace o dato de tu tarjeta, puedes enviarlo después de pagar." },
       },
       success_url: `${SITE_URL}/gracias.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${SITE_URL}/?pago=cancelado`,

@@ -1257,14 +1257,15 @@ def generar_producto(p):
             {''.join(paquetes)}
           </fieldset>
 
-          <h2 class="titulo-linea titulo-linea--normal">Personaliza tu tarjeta 👇</h2>
+          <h2 class="titulo-linea titulo-linea--normal">Personaliza tu tarjeta (opcional)</h2>
           <div class="personaliza">
             <label class="solo-lectores" for="dato-negocio">{escape(etiqueta)}</label>
             <div class="campo">
               <span class="campo__logo"><img src="{base}{webp(p, 400)}" alt="" width="46" height="46" loading="lazy"></span>
-              <input class="input" id="dato-negocio" name="dato" type="text" placeholder="{escape(placeholder)}" autocomplete="off" spellcheck="false" required>
+              <input class="input" id="dato-negocio" name="dato" type="text" placeholder="{escape(placeholder)}" autocomplete="off" spellcheck="false" aria-describedby="personaliza-opcional">
             </div>
             <p><b>{escape(etiqueta)}.</b> {escape(ayuda)}</p>
+            <p id="personaliza-opcional">Puedes dejar este campo vacío y enviarnos el dato después de pagar.</p>
             {boton_ayuda}
             {('<p><a href="%scomo-encontrar-enlace-resenas-google.html"><u>Ver nuestra guía paso a paso</u></a></p>' % base) if p["plataforma"] == "Google" else ""}
           </div>
@@ -2144,8 +2145,8 @@ def generar_gracias():
           <div><dt>Te escribiremos a</dt><dd id="gracias-correo"></dd></div>
         </dl>
         <ol class="gracias__pasos">
-          <li>{icono("correo", 22)}<span>Te contactamos por <b>correo electrónico</b> para confirmar los detalles de tu tarjeta.</span></li>
-          <li>{icono("nfc", 22)}<span>Programamos el chip NFC y el código QR con el enlace que nos diste.</span></li>
+          <li>{icono("correo", 22)}<span>Si quedó pendiente el enlace o dato de tu tarjeta, envíalo a <a href="mailto:{CORREO}">{CORREO}</a> junto con tu <b>número de pedido</b>.</span></li>
+          <li>{icono("nfc", 22)}<span>Programamos el chip NFC y el código QR con los datos que nos compartas.</span></li>
           <li>{icono("camion", 22)}<span>Enviamos gratis tu pedido; llega en <b>3 a 5 días hábiles</b>.</span></li>
         </ol>
         <div class="caja__botones">

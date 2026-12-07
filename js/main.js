@@ -151,7 +151,7 @@
         "<h3>" + escapar(p.nombre) + "</h3>" +
         '<strong class="item-carrito__precio">' + dinero(pq.precio * it.cantidad) + "</strong></div>" +
         '<p class="item-carrito__paquete">' + escapar(pq.nombre) + "</p>" +
-        '<p class="item-carrito__meta">' + escapar(p.campo.etiqueta) + ": " + (it.dato ? escapar(it.dato) : "Por proporcionar") + "</p>" +
+        '<p class="item-carrito__meta">' + escapar(p.campo.etiqueta) + ": " + (it.dato ? escapar(it.dato) : "Pendiente. Puedes enviarlo después de pagar.") + "</p>" +
         '<p class="item-carrito__meta">' + dinero(pq.precio) + " por paquete</p>" +
         '<div class="item-carrito__fila"><div class="cantidad" data-item="' + i + '">' +
         '<button type="button" data-accion="menos" aria-label="Quitar uno">−</button>' +
@@ -194,7 +194,7 @@
       var pq = paquete(it.paquete);
       if (!p) return;
       lineas.push("• " + p.nombre + " — " + pq.nombre + " x" + it.cantidad + " = " + dinero(pq.precio * it.cantidad));
-      if (it.dato) lineas.push("   " + p.campo.etiqueta + ": " + it.dato);
+      lineas.push("   " + p.campo.etiqueta + ": " + (it.dato || "Lo enviaré después de la compra."));
     });
     lineas.push("", "Total: " + dinero(totalCarrito(items)) + " (envío incluido)");
     return lineas.join("\n");
@@ -449,7 +449,6 @@
   var form = $("#form-compra");
   if (form) {
     var slug = form.getAttribute("data-slug");
-    var p = producto(slug);
     var inputCantidad = $("#cantidad");
     var inputDato = $("#dato-negocio");
 
@@ -475,35 +474,21 @@
     });
     inputCantidad.addEventListener("input", actualizarPrecio);
 
-    function validar() {
-      var v = inputDato.value.trim();
-      inputDato.classList.toggle("error", !v);
-      if (!v) {
-        inputDato.focus({ preventScroll: true });
-        inputDato.scrollIntoView({ behavior: "smooth", block: "center" });
-        aviso("Completa «" + p.campo.etiqueta + "» para configurar tu tarjeta.");
-      }
-      return v;
+    function itemActual() {
+      return { slug: slug, paquete: paqueteElegido().tarjetas, cantidad: Math.max(1, parseInt(inputCantidad.value, 10) || 1), dato: inputDato.value.trim() };
     }
-    function itemActual(dato) {
-      return { slug: slug, paquete: paqueteElegido().tarjetas, cantidad: Math.max(1, parseInt(inputCantidad.value, 10) || 1), dato: dato };
-    }
-    inputDato.addEventListener("input", function () { inputDato.classList.remove("error"); });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var dato = validar();
-      if (!dato) return;
-      var nuevo = itemActual(dato);
+      var nuevo = itemActual();
       var items = carrito.slice();
-      var igual = items.filter(function (it) { return it.slug === nuevo.slug && it.paquete === nuevo.paquete && it.dato === nuevo.dato; })[0];
+      var igual = items.find(function (it) { return it.slug === nuevo.slug && it.paquete === nuevo.paquete && (it.dato || "") === nuevo.dato; });
       if (igual) igual.cantidad += nuevo.cantidad; else items.push(nuevo);
       guardarCarrito(items);
       abrirPanel($("#carrito"));
     });
     $("#btn-comprar").addEventListener("click", function () {
-      var dato = validar();
-      if (dato) irAPagar([itemActual(dato)], $("#btn-comprar"));
+      irAPagar([itemActual()], this);
     });
     $$(".barra-compra .btn").forEach(function (b) {
       b.addEventListener("click", function () { $("#btn-agregar").click(); });

@@ -591,7 +591,6 @@ svg { flex-shrink: 0; }
 /* 7. CARRITO, BUSCADOR, VOLVER ARRIBA -------------------------------------- */
 .carrito {
   --carrito-gutter: clamp(16px, 4vw, 28px);
-  --carrito-acento: #cc3d29;
   --carrito-verde: #16743a;
   width: min(520px, calc(100% - 12px));
   border-radius: 0 0 0 var(--r-lg);
@@ -602,7 +601,7 @@ svg { flex-shrink: 0; }
 .carrito.abierto { visibility: visible; transition-delay: 0s; }
 .carrito .drawer__cabecera { flex: none; padding: 16px var(--carrito-gutter); }
 .carrito .drawer__cabecera h2 { font-size: clamp(1.3rem, 5vw, 1.75rem); }
-#carrito-contador { color: var(--carrito-acento); }
+#carrito-contador { color: var(--azul); }
 .carrito .drawer__cabecera .icono-btn { flex: none; background: var(--fondo-suave); }
 .carrito .drawer__cabecera .icono-btn:hover { background: var(--borde); }
 .carrito__envio {
@@ -641,8 +640,8 @@ svg { flex-shrink: 0; }
 .carrito__total { padding-top: 5px; font-size: var(--t-xl); font-weight: 600; color: var(--tinta); }
 .carrito__nota, .carrito__seguridad { font-size: var(--t-sm); line-height: 1.45; color: var(--texto-suave); }
 .carrito__nota { margin: 0 0 12px; }
-.carrito__pagar { border-radius: var(--r); font-weight: 700; color: #fff; background: var(--carrito-acento); }
-.carrito__pagar:hover { background: #b93220; }
+.carrito__pagar { border-radius: var(--r); font-weight: 700; color: #fff; background: var(--azul); }
+.carrito__pagar:hover { background: var(--azul-hover); }
 .carrito__seguridad { display: flex; align-items: flex-start; justify-content: center; gap: 6px; margin: 10px 0; text-align: center; }
 .carrito__seguridad svg { color: var(--carrito-verde); }
 .carrito__seguir, .carrito__wa { display: block; width: fit-content; margin: 0 auto; padding: 4px 0; text-align: center; }
