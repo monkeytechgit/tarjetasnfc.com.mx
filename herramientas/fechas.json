@@ -1,158 +1,178 @@
 {
  "404.html": {
   "fecha": "2026-12-07",
-  "hash": "8604674f37539ee338830458fcfbb5b2dfbf124dfb6fd0cf6d999cadda2f2310"
+  "hash": "b9bda4c4488c297c9b9f4e164b63deee3c021c7808e4b1218e4c24c8488de3c2"
  },
  "blog/como-aparecer-en-chatgpt-negocio-local.html": {
   "fecha": "2026-12-07",
-  "hash": "76136a4ae5e7a3e3e20ab87ab4a8f07a1715e7b13ae355df771a1775e925e000"
+  "hash": "7ba1c245721ca4d4ab1dc6af03636b3ec0b57192e0d9e1403b7a59ef7604500a"
  },
  "blog/como-aparecer-en-google-maps.html": {
   "fecha": "2026-12-07",
-  "hash": "410777157f833dce829666ee1806e9f93f89f48aebbf7e169a9f556d98e460c3"
+  "hash": "cf9fb1fe8e4b9ce578f32d091c1095a69c7c9ba30cd8c8b6345ae48f1bdda403"
  },
  "blog/como-compartir-wifi-con-clientes.html": {
   "fecha": "2026-12-07",
-  "hash": "9456dbdf9caad0d8a9155cb51dac73083f882073fc1a00a08aa522baf814596d"
+  "hash": "850fbf099bd8e9e89e2377fef1de8c47e6ce6a6726553014854cab57b5952e92"
  },
  "blog/como-conseguir-mas-resenas-en-google.html": {
   "fecha": "2026-12-07",
-  "hash": "b2fc886fb8a57ec7e95e123f16fab0cb8f43ccfe1714acee3d8808c59e67cf3c"
+  "hash": "33836119f4c6f8432b0c88953bc0b096d8ca7c9000658ebeb146e3162ed3badf"
  },
  "blog/como-conseguir-seguidores-instagram-negocio-local.html": {
   "fecha": "2026-12-07",
-  "hash": "4201bac8459e839fc1082a851285e5028988e44d2c0e975294b30673b0b6cd16"
+  "hash": "2778994e977f52f590aaa9246c3a77e81d71ab087c1f65502e002883a25328b4"
  },
  "blog/como-responder-resenas-negativas.html": {
   "fecha": "2026-12-07",
-  "hash": "e3c3f7c61109e1cfdb40faa7c4cf605ad94e8f3fb0d7321d694146ccbaf0e667"
+  "hash": "a200ac48a527efb4733007fd54504028f84e3eebe37ef9d0fcfacd9cdc02a2ce"
  },
  "blog/estadisticas-de-resenas-en-linea-2026.html": {
   "fecha": "2026-12-07",
-  "hash": "ccb533fb3087571f7ce4402264a63ea0a5f6c190fdbc787bf530a45c98b6dcd8"
+  "hash": "299cfb06395c85f7cf3a159d7a02bc9c3cbc2ec1c1cc85af7688332a2e6519e6"
  },
  "blog/google-maps-nuevas-protecciones-resenas-2026.html": {
   "fecha": "2026-12-07",
-  "hash": "2667cbbd527b96de7fe84d2038a50521c5299743fe6a7065dfdfc248864b7527"
+  "hash": "8e1828e2c69685dec8384ddfcbcd089052d1856090a1864bfdb01552903cefb6"
  },
  "blog/index.html": {
   "fecha": "2026-12-07",
-  "hash": "5b5d671d4e60503c166e0099fbda9bdef997791091ee02d47c6560803a9f86b7"
+  "hash": "2c29ba3ebc640cf77ec6cf4f519cd15ca52851afb8f16c3ace5f2e8738320f58"
  },
  "blog/nfc-vs-codigo-qr.html": {
   "fecha": "2026-12-07",
-  "hash": "32fa5c6cd771f7cf2ce35c3785676b3969660efa45db0d17c8355e5759e79699"
+  "hash": "afd2de8819265ea157029f53d6bb052dee39ea539bbc57bb0a35ca25b4eaf7bc"
  },
  "blog/que-es-una-tarjeta-nfc.html": {
   "fecha": "2026-12-07",
-  "hash": "0703d8121cde22537b3b116998b396faaf266f6722e74a2a64cddb54ed523dfb"
+  "hash": "2f36534215fa82904f7c35ac64f8ce9bea20a22940194a65c8959008528e3dff"
  },
  "blog/resenas-falsas-y-politicas-de-google.html": {
   "fecha": "2026-12-07",
-  "hash": "4d502521aedd4064ba7d82785280124125670f3ee1f361463d678cab7786d209"
+  "hash": "15d5dfc2f05989c6ae427b751d14fd0ef09c49abac46d0e07e32b6e8e6e0d459"
  },
  "blog/tarjeta-de-presentacion-nfc-digital.html": {
   "fecha": "2026-12-07",
-  "hash": "192a65827886e2159b5e592d14309ed077c6c3545811f0f44fd1068f2185cb2f"
+  "hash": "6b84e68bc65d9cff9b6bb9410f6ee72ad1de2d9511bd9a3e52e7feeb4d2af051"
  },
  "blog/tarjetas-nfc-para-esteticas-barberias-consultorios.html": {
   "fecha": "2026-12-07",
-  "hash": "859456aa9f76e6d64a0fc574031d783f01f54fd96cc00b46e346a067e7828165"
+  "hash": "39485ed4cedc2be24124a13d16c5d405bee5ed6922919506e0bc8eb8d11a3f0f"
  },
  "blog/tarjetas-nfc-para-hoteles-y-airbnb.html": {
   "fecha": "2026-12-07",
-  "hash": "9d4001afb3ca01809fc5c81a0db869db21069894b66a8c6e9fecec2df31be054"
+  "hash": "e417f2eb60070265b1a82102e04a4e36fe698c1b2871ea241ce6780eb68296b3"
  },
  "blog/tarjetas-nfc-para-restaurantes.html": {
   "fecha": "2026-12-07",
-  "hash": "fb099603749976b3e1b67472f0a7e0bad9db8e4b06d6aad579cdf73bc173dba3"
+  "hash": "dd6dbdccc482d60db8014df8691179f24362f2a7794e1d8f25e4143d8b8b6f65"
  },
  "como-activar-nfc-celular.html": {
   "fecha": "2026-12-07",
-  "hash": "61088570c87d517ed40f065d55609d4502905ae21ad2a78eb523fbc8d77eb9b8"
+  "hash": "05550ee1149d4927845cb73d61154987bcbb69a3b3a2bf2fab828fc4e75804f2"
  },
  "como-encontrar-enlace-resenas-google.html": {
   "fecha": "2026-12-07",
-  "hash": "f27886b38906239a386ff76d2644048ff96e022d5c62767813deae5299a367dc"
+  "hash": "542e67d28a8461664958b93fc864ff43be5fcb4c770683cd29a4d541477de2a2"
  },
  "como-funciona.html": {
   "fecha": "2026-12-07",
-  "hash": "4c931f2255236d337ae824ddbff45730461bf96e55407026b620743375bf7979"
+  "hash": "7ac2b2061b6f1db6f3b95b09c9877632aa8e20df15cb9df2f0a3fa6d195cc5e8"
  },
  "contacto.html": {
   "fecha": "2026-12-07",
-  "hash": "c69150630906e338cd0a888143a463d1c5b4a5b6c1f7476bbaa9c42ce9420330"
+  "hash": "cc0128de6a158d1adbb650e3fa61ed0f8f4858cb697e84d28223d1bf01d798c2"
  },
  "envios-y-devoluciones.html": {
   "fecha": "2026-12-07",
-  "hash": "f9afd0919bd906c5a9f0a6bd0f0f08c417293ee262d92d5841450aeb7b2f386f"
+  "hash": "c2da95444bac02d3f86268a3bb53a3e0e25b56265adc01ad3e6bc67758d601dd"
  },
  "gracias.html": {
   "fecha": "2026-12-07",
-  "hash": "d2a076f27d27ffc1ec1cff220e7c2c8d5e3c744e6d5b19e74c6381b3a93ec6ce"
+  "hash": "20f449a5b26377fb07f9ac7282acea48e97d2a1b10e9ab4ebdfde9ec9395bd50"
  },
  "index.html": {
   "fecha": "2026-12-07",
-  "hash": "13e26ca26c9c555167deb20edf6846e99c377cdc5ed88cec5e864f9240d8e2f3"
+  "hash": "70b02e97e2950dfe0b21577a9794f1a12d6ce98d1656dd9f4ace05bd400704eb"
  },
  "productos/tarjeta-nfc-facebook.html": {
   "fecha": "2026-12-07",
-  "hash": "92f66ebbfd97bfe59ee52c120a3d20eb19b21730612d2f1961a362e11b498896"
+  "hash": "ff5f7a2c7cb7ceead694a0cfacf7aabac833217a48bc294162218ca75d721bc9"
  },
  "productos/tarjeta-nfc-instagram.html": {
   "fecha": "2026-12-07",
-  "hash": "395248786bbfae38194ec4de086bdb4289ab113ef7e288fd570b80f76860fb66"
+  "hash": "c0a6039f73b09dcafe5555b1f4d85dc713290da78165dae667bab477da3cb155"
  },
  "productos/tarjeta-nfc-kick.html": {
   "fecha": "2026-12-07",
-  "hash": "c5154dd4c0aea660cd8d64f38948c20206bf085214dd3d4b0797ef653321de50"
+  "hash": "3634f48eb0fcee876449d1925162907013e0e897757d1b9af5b2cb4af015ac7a"
  },
  "productos/tarjeta-nfc-linkedin.html": {
   "fecha": "2026-12-07",
-  "hash": "d9d654eb2ab2244be7b4c54ac04395638bcb55f2dba7ef48ba8a2b34d49043ee"
+  "hash": "edf5537401d579686695e6d9a0167f901435fdd116f1ab66bd84964da056584d"
  },
  "productos/tarjeta-nfc-rappi.html": {
   "fecha": "2026-12-07",
-  "hash": "1c2ec990b0fddd068bd70c09b7b9576b05761395c5923d4247592a58fa9df7d5"
+  "hash": "b9287f87800dc515046898d9f037886e23b5ab0c077f54ea54302668dbeb38bd"
  },
  "productos/tarjeta-nfc-resenas-airbnb.html": {
   "fecha": "2026-12-07",
-  "hash": "f6f27a5bada6ce0e6ebe8f175582f09d06df07385181a18fd927fdd7e8bd0df4"
+  "hash": "848a5c9019c625ca60f5d5b30e8a6472a0d1aebdd331feaa8d8d82a410f2bcf4"
  },
  "productos/tarjeta-nfc-resenas-google.html": {
   "fecha": "2026-12-07",
-  "hash": "efeb9bab0b5c8100e7559ffa16c9de4a1f50a5c211b908e5f5d3446230745495"
+  "hash": "867232e13e5bae348f86b1ac10a6f4b847519d3726cb6f8ae354cc24ba4fe9d7"
  },
  "productos/tarjeta-nfc-resenas-tripadvisor.html": {
   "fecha": "2026-12-07",
-  "hash": "200c410957a930ce7a73f30aa6f1a47b6e3bfb8100ea13a0e606f77b624befc8"
+  "hash": "9c6803e2ce3c82d1428892a7014201dbf675f9f7dd9cb8614cfa12d47afc964f"
  },
  "productos/tarjeta-nfc-spotify.html": {
   "fecha": "2026-12-07",
-  "hash": "93c1f67b0990b6caf6a5df69b45618f5ccfbf949bfbb436a29bbe76c2dfb893d"
+  "hash": "49476de974cc373e648f85880fc86132ea2059522e8493d450397da67a00d248"
  },
  "productos/tarjeta-nfc-tiktok.html": {
   "fecha": "2026-12-07",
-  "hash": "cc5fcf645b960853cd2e0ec73e0e7aac7e89998b9ae059b994cffd19ed296f0c"
+  "hash": "a4234724e6cf518428cf6eaaf8fedbfacb2691831b6bbee8bf92c73fb8eba961"
  },
  "productos/tarjeta-nfc-twitch.html": {
   "fecha": "2026-12-07",
-  "hash": "24512748d7800a2c1eb5ba99a41ecfd83901d15bddbc7e672d4eadc8960440e3"
+  "hash": "0a9b8696aa00f749fab09f8a738379ac4affec3f7142d16c24e6e313c46fb2d2"
  },
  "productos/tarjeta-nfc-uber-eats.html": {
   "fecha": "2026-12-07",
-  "hash": "767611e2580d47ae7804a538c13e510b6dc6ac7a1c97e1c305e21a61d5527b0b"
+  "hash": "f0237cac2059ab41af70401c21c8e23bb871db68c3207b699eec752061ae6699"
  },
  "productos/tarjeta-nfc-whatsapp.html": {
   "fecha": "2026-12-07",
-  "hash": "b2551b60fd6265f087eea39d911f205fd62259df5a3ecc41ba6515231bf99ed3"
+  "hash": "49f0f3efd1ac564d070be65de7d6f43e98a29d5e882b2dabd37e18b0eafd55d3"
  },
  "productos/tarjeta-nfc-wifi.html": {
   "fecha": "2026-12-07",
-  "hash": "cfccb4bcf761fbfdf19079604d4135e7094779bb612a539eef3080010d023852"
+  "hash": "f5b5f9479268dded30b346d8485f74e7edb8dd0c063cdcd47dd4ab5765d7e5ff"
  },
  "productos/tarjeta-nfc-youtube.html": {
   "fecha": "2026-12-07",
-  "hash": "308a7085c1e4a03e3a70a934063c9e4313649e5f2145a8cf3c9cc9db85b0898c"
+  "hash": "9e2bb59a7649e6ae4345700f9d63cea23be3cf58277fe3078b638d1423a11d1d"
+ },
+ "sitemap-blog.xml": {
+  "fecha": "2026-12-07",
+  "hash": "dad80846b6834b21b48f123d6bf671dda111604874aa52c9f231d0a7ee9ae98d"
+ },
+ "sitemap-paginas.xml": {
+  "fecha": "2026-12-07",
+  "hash": "d0e30683a0510934e5a95ade4ebd1015283b9648074f905ec469816d114c1758"
+ },
+ "sitemap-productos.xml": {
+  "fecha": "2026-12-07",
+  "hash": "23142e49720c89e26c65f64699235ad95e135d4c92259568ee007c602a91f89d"
+ },
+ "sitemap-videos.xml": {
+  "fecha": "2026-12-07",
+  "hash": "da9d15b004b30b2fbefceeb80811b231dddacad90ed2ec4a177672b9ac67d054"
+ },
+ "tarjetas-nfc-mayoreo.html": {
+  "fecha": "2026-12-07",
+  "hash": "6398f91135b70982f94489ba4c159d2a9bce022773dcc550471f22da8b7a987d"
  }
 }

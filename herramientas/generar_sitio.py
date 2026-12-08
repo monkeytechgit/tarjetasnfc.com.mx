@@ -39,9 +39,9 @@ FECHA_MOD = "__FECHA_MOD__"        # se sustituye al escribir por la fecha del �
 ARCHIVO_FECHAS = os.path.join(RAIZ, "herramientas", "fechas.json")
 FECHAS = {}                         # ruta -> {"hash", "fecha"}; persistido en herramientas/fechas.json
 PUBLICADO = "2026-10-26"           # fecha de publicación del sitio (datos estructurados)
-PRECIO_VALIDO = "%d-12-31" % (date.today().year + 1)
 ID_ORG = DOMINIO + "/#organizacion"
 ID_SITIO = DOMINIO + "/#sitio"
+MAYOREO = "tarjetas-nfc-mayoreo.html"
 
 def version_archivo(ruta):
     """Huella corta del contenido, para que el navegador descargue CSS/JS nuevos tras cada cambio."""
@@ -64,7 +64,7 @@ AYUDA = [
 VIDEO_GOOGLE = {
     "src": "videos/tarjeta-nfc-resena-google.mp4", "poster": "videos/tarjeta-nfc-resena-google.jpg",
     "nombre": "Cómo funciona la tarjeta NFC para reseñas de Google",
-    "desc": "Video de demostración: acerca la tarjeta NFC TarjetasNFC al celular y se abre al instante la ventana para dejar una reseña de 5 estrellas en Google.",
+    "desc": "Demostración de la tarjeta NFC para reseñas de Google: al acercarla al celular se abre el enlace para que el cliente deje su opinión.",
     "duracion": "PT18S", "ancho": 720, "alto": 1280,
 }
 
@@ -103,7 +103,7 @@ PRODUCTOS = [
         "check": ("Consigue más reseñas en", "segundos"),
         "campo": ('Enlace de reseñas de Google', 'https://g.page/r/…',
                   'Pega el enlace directo para recibir reseñas de tu negocio. Si tienes más de un enlace, sepáralos con coma (,).'),
-        "detalle": "Las reseñas de Google son lo primero que ve un cliente antes de visitarte. Con esta tarjeta tus clientes satisfechos te califican en segundos: acercan su celular, se abre directamente la ventana para dejar estrellas y comentario, y listo. Más reseñas significan mejor posición en Google Maps y más clientes nuevos en tu ciudad.",
+        "detalle": "Invita a tus clientes a compartir su experiencia. Acercan su celular o escanean el QR y llegan directamente al formulario de reseñas de tu negocio en Google.",
         "usos": ["Restaurantes, cafeterías y bares", "Consultorios, clínicas y dentistas", "Estéticas, barberías y spas", "Talleres, tiendas y servicios profesionales"],
     },
     {
@@ -362,6 +362,15 @@ def head(base, titulo, descripcion, ruta, imagen, grafo, tipo_og="website", keyw
     img_alt = img_alt or titulo
     kw = '<meta name="keywords" content="%s">\n' % escape(", ".join(keywords)) if keywords else ""
     robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" if indexar else "noindex, nofollow"
+    og_imagen = f"""<meta property="og:image" content="{DOMINIO}/{imagen}">
+<meta property="og:image:secure_url" content="{DOMINIO}/{imagen}">
+<meta property="og:image:width" content="{img_dim[0]}">
+<meta property="og:image:height" content="{img_dim[1]}">
+<meta property="og:image:alt" content="{escape(img_alt)}">
+""" if imagen else ""
+    twitter_imagen = f"""<meta name="twitter:image" content="{DOMINIO}/{imagen}">
+<meta name="twitter:image:alt" content="{escape(img_alt)}">
+""" if imagen else ""
     return f"""<!doctype html>
 <html lang="es-MX">
 <head>
@@ -392,17 +401,10 @@ def head(base, titulo, descripcion, ruta, imagen, grafo, tipo_og="website", keyw
 <meta property="og:description" content="{escape(descripcion)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:updated_time" content="{FECHA_MOD}T00:00:00-06:00">
-<meta property="og:image" content="{DOMINIO}/{imagen}">
-<meta property="og:image:secure_url" content="{DOMINIO}/{imagen}">
-<meta property="og:image:width" content="{img_dim[0]}">
-<meta property="og:image:height" content="{img_dim[1]}">
-<meta property="og:image:alt" content="{escape(img_alt)}">
-{extra_meta}<meta name="twitter:card" content="summary_large_image">
+{og_imagen}{extra_meta}<meta name="twitter:card" content="{'summary_large_image' if imagen else 'summary'}">
 <meta name="twitter:title" content="{escape(titulo)}">
 <meta name="twitter:description" content="{escape(descripcion)}">
-<meta name="twitter:image" content="{DOMINIO}/{imagen}">
-<meta name="twitter:image:alt" content="{escape(img_alt)}">
-<link rel="icon" type="image/png" sizes="192x192" href="{base}imagenes/favicon-192.png">
+{twitter_imagen}<link rel="icon" type="image/png" sizes="192x192" href="{base}imagenes/favicon-192.png">
 <link rel="shortcut icon" type="image/png" href="{base}imagenes/favicon-192.png">
 <link rel="apple-touch-icon" href="{base}imagenes/favicon-192.png">
 <link rel="manifest" href="{base}site.webmanifest">
@@ -522,7 +524,7 @@ def palabras_clave_producto(p):
           "tarjeta nfc " + pl + " guadalajara", "tarjeta nfc " + pl + " monterrey", "tarjeta nfc " + pl + " tijuana"]
     extra = {
         "resenas": ["tarjeta reseñas " + pl, "tarjeta para reseñas de " + pl, "más reseñas en " + pl, "cómo conseguir reseñas en " + pl,
-                    "tarjeta de calificaciones " + pl, "reseñas 5 estrellas " + pl],
+                    "tarjeta de calificaciones " + pl],
         "redes": ["tarjeta para seguir en " + pl, "ganar seguidores en " + pl, "tarjeta perfil " + pl, "tarjeta redes sociales nfc"],
         "delivery": ["tarjeta " + pl + " restaurante", "más pedidos en " + pl, "tarjeta nfc para restaurantes", "tarjeta delivery nfc"],
         "streaming": ["tarjeta " + pl + " streamer", "tarjeta nfc para creadores de contenido", "tarjeta canal " + pl],
@@ -599,7 +601,7 @@ def header(base, actual=""):
           <div class="mega mega--lista">{ayuda_enlaces}</div>
         </li>
         <li class="nav__item"><a class="nav__enlace" href="{base}blog/"{' aria-current="page"' if actual == "blog" else ""}>Blog</a></li>
-        <li class="nav__item"><a class="nav__enlace" href="https://wa.me/{WHATSAPP}?text={quote('Hola, me interesa un pedido de mayoreo de tarjetas NFC')}" target="_blank" rel="noopener">Mayoreo</a></li>
+        <li class="nav__item"><a class="nav__enlace" href="{base}{MAYOREO}"{' aria-current="page"' if actual == "mayoreo" else ""}>Mayoreo</a></li>
       </ul>
     </nav>
   </div>
@@ -614,6 +616,7 @@ def header(base, actual=""):
     <a href="{idx}#catalogo">Todas las tarjetas</a>
     {cats_movil}
     <a href="{idx}#precios">Paquetes y precios</a>
+    <a href="{base}{MAYOREO}"{' aria-current="page"' if actual == "mayoreo" else ""}>Tarjetas NFC al mayoreo</a>
     <details><summary>Ayuda {icono("abajo", 18)}</summary><div>{ayuda_enlaces}</div></details>
     <a href="{base}blog/">Blog: guías y consejos</a>
     <a href="{idx}#preguntas">Preguntas frecuentes</a>
@@ -649,7 +652,7 @@ def pie(base):
     <div class="contenedor">
       <span class="etiqueta-seccion">Negocios de todo México</span>
       <h2>Empieza a recibir reseñas hoy</h2>
-      <p>Hacemos que tus clientes felices compartan su experiencia en segundos y te ayudamos a construir tu reputación en línea con opiniones reales.</p>
+      <p>Invita a tus clientes a compartir su experiencia con una tarjeta configurada con el enlace de tu negocio.</p>
       <div class="cta__botones">
         <a class="btn btn--blanco" href="{idx}#catalogo">Ver tarjetas</a>
         <a class="btn btn--contorno-blanco" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{WA_SVG} Hablar con un asesor</a>
@@ -677,7 +680,7 @@ def pie(base):
             {''.join('<li><a href="%s%s">%s</a></li>' % (base, a, t) for a, t in AYUDA)}
             <li><a href="{base}blog/">Blog</a></li>
             <li><a href="{idx}#preguntas">Preguntas frecuentes</a></li>
-            <li><a href="https://wa.me/{WHATSAPP}?text={quote('Hola, me interesa un pedido de mayoreo de tarjetas NFC')}" target="_blank" rel="noopener">Pedidos de mayoreo</a></li>
+            <li><a href="{base}{MAYOREO}">Tarjetas NFC al mayoreo</a></li>
           </ul>
         </div>
         <div class="footer__contacto">
@@ -740,13 +743,16 @@ def calificacion_html(p, clase=""):
             % (clase, promedio, "{:,}".format(total), round(promedio / 5 * 100), texto))
 
 
+TAMANO_FOTO_CATALOGO = "(max-width: 720px) 50vw, (max-width: 1024px) 33vw, 300px"
+
+
 def tarjeta_producto(p, base, h="h3", lazy=True):
     ahorro = PAQUETES[0]["ahorro"]
     return f"""
 <article class="tarjeta-producto" data-categoria="{p['cat']}" data-nombre="{escape(p['nombre'])}" data-orden="{p['orden']}">
   <a class="tarjeta-producto__media" href="{base}{p['url']}" tabindex="-1" aria-hidden="true">
     <span class="insignia">Ahorra {ahorro}%</span>
-    <img src="{base}{webp(p, 800)}" srcset="{srcset(base, p, (400, 800))}" sizes="(max-width: 720px) 50vw, (max-width: 1024px) 33vw, 300px" alt="{escape(p['nombre'])} con NFC y código QR" width="800" height="800"{' loading="lazy"' if lazy else ''} decoding="async">
+    <img src="{base}{webp(p, 800)}" srcset="{srcset(base, p)}" sizes="{TAMANO_FOTO_CATALOGO}" alt="{escape(p['nombre'])} con código QR" width="800" height="800"{' loading="lazy"' if lazy else ''} decoding="async">
     <span class="tarjeta-producto__ver">Ver producto {icono("der", 18)}</span>
   </a>
   <div class="tarjeta-producto__cuerpo">
@@ -849,20 +855,20 @@ def generar_index():
   <a class="btn {'btn--primario' if destacado else 'btn--contorno'} btn--bloque" href="#catalogo">Elegir tarjeta</a>
 </div>""")
 
-    titulo = "Tarjetas NFC para Reseñas de Google y Redes Sociales | México"
-    descripcion = ("Tarjetas NFC con código QR para conseguir más reseñas en Google y seguidores en Instagram, TikTok y WhatsApp. "
-                   "Desde $200 MXN y envío gratis a todo México.")
+    titulo = "Tarjetas NFC en México con código QR | TarjetasNFC"
+    descripcion = (f"Compra tarjetas NFC para Google, WhatsApp y más. Una por {dinero(PAQUETES[0]['precio'])} o en paquetes para tu negocio. "
+                   "Configuración incluida y envío gratis en México.")
+    imagen = webp(PRODUCTOS[0], 1200)
     grafo = [nodo_org(), nodo_sitio()] + nodos_pagina(
-        "", "Tarjetas NFC para reseñas y redes sociales en México", descripcion, [], "CollectionPage",
-        "imagenes/productos/google-nfc.png", {"mainEntity": {"@id": DOMINIO + "/#catalogo"}}, (),
-        [p["url"] for p in PRODUCTOS] + [a for a, _ in AYUDA] + ["blog/"])
-    grafo[2]["breadcrumb"] = {"@id": DOMINIO + "/#migas"}
-    grafo[3] = {"@type": "BreadcrumbList", "@id": DOMINIO + "/#migas",
-                "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": DOMINIO + "/"}]}
+        "", "Tarjetas NFC en México con código QR", descripcion, [], "CollectionPage",
+        imagen, {"mainEntity": {"@id": DOMINIO + "/#catalogo"}}, (),
+        [p["url"] for p in PRODUCTOS] + [a for a, _ in AYUDA] + [MAYOREO, "blog/"])
+    grafo[2].pop("breadcrumb")
+    grafo.pop(3)
     grafo.append({"@type": "ItemList", "@id": DOMINIO + "/#catalogo", "name": "Catálogo de tarjetas NFC", "numberOfItems": len(PRODUCTOS),
                   "itemListOrder": "https://schema.org/ItemListOrderAscending",
                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": DOMINIO + "/" + p["url"], "name": p["nombre"],
-                                       "image": DOMINIO + "/" + p["imagen"]} for i, p in enumerate(PRODUCTOS)]})
+                                       "image": DOMINIO + "/" + webp(p, 1200)} for i, p in enumerate(PRODUCTOS)]})
     grafo.append({"@type": "OfferCatalog", "@id": DOMINIO + "/#paquetes", "name": "Paquetes de tarjetas NFC",
                   "itemListElement": [{"@type": "Offer", "name": "Paquete de " + pq["nombre"], "price": pq["precio"], "priceCurrency": "MXN",
                                        "availability": "https://schema.org/InStock", "seller": {"@id": ID_ORG}} for pq in PAQUETES]})
@@ -874,10 +880,10 @@ def generar_index():
                 "cómo conseguir más reseñas en google", "tarjeta tap to review", "tarjeta toca para reseñar", "tarjetas nfc cdmx",
                 "tarjetas nfc guadalajara", "tarjetas nfc monterrey", "tarjetas nfc tijuana", "envío gratis méxico"]
     grafo[2]["keywords"] = ", ".join(keywords)
-    html = head(base, titulo, descripcion, "", "imagenes/productos/google-nfc.png", grafo, keywords=keywords,
+    html = head(base, titulo, descripcion, "", imagen, grafo, keywords=keywords, img_dim=(1200, 1200),
                 img_alt="Tarjeta NFC para reseñas de Google con código QR",
-                preload='<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="(max-width: 720px) 50vw, 300px" fetchpriority="high">\n'
-                        % (webp(PRODUCTOS[0], 800), srcset("", PRODUCTOS[0], (400, 800))))
+                preload='<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="%s" fetchpriority="high">\n'
+                        % (webp(PRODUCTOS[0], 800), srcset("", PRODUCTOS[0]), TAMANO_FOTO_CATALOGO))
     html += f"""
 <body data-base="{base}">
 {header(base, "tienda")}
@@ -885,8 +891,8 @@ def generar_index():
   <section class="seccion" id="catalogo" aria-labelledby="titulo-catalogo">
     <div class="contenedor">
       <div class="catalogo__encabezado">
-        <h1 id="titulo-catalogo">Tarjetas NFC para reseñas de Google y redes sociales en México</h1>
-        <p>Elige la plataforma (Google, Instagram, WhatsApp, TikTok y 11 más), nosotros configuramos el chip NFC y el código QR con tu enlace y te la enviamos lista para usar. Pago único y envío gratis a todo México.</p>
+        <h1 id="titulo-catalogo">Tarjetas NFC en México con código QR para tu negocio</h1>
+        <p>Elige una tarjeta para <a href="productos/tarjeta-nfc-resenas-google.html">recibir reseñas en Google</a>, <a href="productos/tarjeta-nfc-whatsapp.html">abrir chats de WhatsApp</a> o compartir tu perfil. Programamos el chip NFC y el QR con tu enlace. Una tarjeta cuesta <strong>{dinero(PAQUETES[0]['precio'])}</strong>, con envío gratis a todo México. <a href="#precios">Ver paquetes y precios</a>.</p>
       </div>
       <div class="catalogo__barra">
         <div class="filtros" role="group" aria-label="Filtrar por categoría">{chips}</div>
@@ -965,7 +971,7 @@ def generar_index():
         <p>Los mismos precios para todas las plataformas. Envío incluido.</p>
       </div>
       <div class="tabla-precios">{''.join(planes)}</div>
-      <p class="nota-precios">Precios en pesos mexicanos (MXN). ¿Necesitas más de 10 tarjetas? <a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener"><u>Cotiza mayoreo</u></a>.</p>
+      <p class="nota-precios">Precios en pesos mexicanos (MXN). ¿Necesitas más de 10 tarjetas? <a href="{MAYOREO}"><u>Consulta los pedidos al mayoreo</u></a>.</p>
     </div>
   </section>
 
@@ -995,7 +1001,13 @@ def generar_index():
   <section class="seccion" id="guia-tarjetas-nfc" aria-labelledby="titulo-guia-home">
     <div class="contenedor contenedor--texto">
       <div class="prosa texto-seo">
-        <h2 id="titulo-guia-home">Tarjetas NFC en México: todo lo que necesitas saber</h2>
+        <h2 id="titulo-guia-home">Cómo elegir y comprar tu tarjeta NFC</h2>
+        <ul>
+          <li><strong>Para una sucursal:</strong> coloca una <a href="productos/tarjeta-nfc-resenas-google.html">tarjeta de reseñas de Google</a> en la caja y usa el enlace de esa ubicación.</li>
+          <li><strong>Para ventas y citas:</strong> una <a href="productos/tarjeta-nfc-whatsapp.html">tarjeta para WhatsApp Business</a> abre el chat con el número que ya usas en tu negocio.</li>
+          <li><strong>Para ferias y reuniones:</strong> una <a href="productos/tarjeta-nfc-linkedin.html">tarjeta de presentación NFC para LinkedIn</a> comparte tu perfil profesional. Si muestras un portafolio en redes, elige <a href="productos/tarjeta-nfc-instagram.html">Instagram</a>.</li>
+          <li><strong>Para mesas y habitaciones:</strong> una <a href="productos/tarjeta-nfc-wifi.html">tarjeta NFC con el QR de tu Wi-Fi</a> facilita el acceso a tu red de invitados.</li>
+        </ul>
         <h3>¿Qué es una tarjeta NFC para negocios?</h3>
         <p>Es una tarjeta del tamaño de una tarjeta de crédito con un pequeño chip NFC (<em>Near Field Communication</em>) y un código QR impreso. Ambos guardan un enlace: el de tus reseñas de Google, tu perfil de Instagram, tu chat de WhatsApp o tu red Wi‑Fi. Cuando un cliente acerca su celular a pocos centímetros, el teléfono lee el chip y abre el enlace al instante. La tarjeta no usa batería: toma la energía del propio celular en el momento de la lectura. Te lo explicamos a fondo en <a href="blog/que-es-una-tarjeta-nfc.html">qué es una tarjeta NFC y cómo funciona</a>.</p>
         <h3>¿Para qué sirve una tarjeta NFC de reseñas?</h3>
@@ -1011,7 +1023,7 @@ def generar_index():
           <li><strong>Envío gratis a todo México:</strong> CDMX, Guadalajara, Monterrey, Tijuana, Puebla, Querétaro, Mérida, Cancún y cualquier código postal de la República, en 3 a 5 días hábiles.</li>
         </ul>
         <h3>¿Cuánto cuestan las tarjetas NFC?</h3>
-        <p>Una tarjeta cuesta {dinero(PAQUETES[0]['precio'])} y el precio por tarjeta baja con los paquetes: {dinero(PAQUETES[1]['precio'])} por 2, {dinero(PAQUETES[2]['precio'])} por 5 y {dinero(PAQUETES[3]['precio'])} por 10 ({dinero(PAQUETES[3]['unidad'])} cada una). El envío y la configuración siempre están incluidos. Para más de 10 tarjetas, franquicias o agencias, <a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">cotiza mayoreo por WhatsApp</a>.</p>
+        <p>Una tarjeta cuesta {dinero(PAQUETES[0]['precio'])} y el precio por tarjeta baja con los paquetes: {dinero(PAQUETES[1]['precio'])} por 2, {dinero(PAQUETES[2]['precio'])} por 5 y {dinero(PAQUETES[3]['precio'])} por 10. El envío y la configuración están incluidos. Para más de 10 tarjetas, <a href="{MAYOREO}">cotiza tu pedido al mayoreo</a>.</p>
       </div>
     </div>
   </section>
@@ -1105,8 +1117,7 @@ def seccion_guia(p, base):
 def generar_producto(p):
     base = "../"
     pq0 = PAQUETES[0]
-    titulo = "%s | Envío gratis a todo México" % p["nombre"]
-    descripcion = "%s Desde %s por tarjeta, pago único y envío gratis a todo México." % (p["desc"], dinero(PAQUETES[-1]["unidad"]))
+    imagen = webp(p, 1200)
 
     slides = ['<div class="galeria__slide"><img src="%s%s" srcset="%s" sizes="(max-width: 1024px) 100vw, 620px" alt="%s con chip NFC y código QR" '
               'width="1200" height="1200" fetchpriority="high"></div>' % (base, webp(p, 1200), srcset(base, p, (800, 1200)), escape(p["nombre"]))]
@@ -1159,18 +1170,15 @@ def generar_producto(p):
     prom_total = CALIFICACIONES.get(p["slug"])
     guia = GUIAS[p["slug"]]
     titulo = guia["titulo_seo"]
-    descripcion = guia["desc_seo"].replace("{desde}", "%s c/u" % dinero(min(pq["unidad"] for pq in PAQUETES)))
-    ofertas = [{"@type": "Offer", "name": "%s – paquete de %s" % (p["nombre"], pq["nombre"]), "price": pq["precio"], "priceCurrency": "MXN",
-                "priceValidUntil": PRECIO_VALIDO, "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
-                "url": url_abs, "seller": {"@id": ID_ORG},
-                "eligibleQuantity": {"@type": "QuantitativeValue", "value": pq["tarjetas"], "unitText": "tarjetas"},
-                "priceSpecification": {"@type": "UnitPriceSpecification", "price": pq["unidad"], "priceCurrency": "MXN",
-                                       "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "tarjeta"}},
-                "shippingDetails": envio_schema(), "hasMerchantReturnPolicy": devolucion_schema()} for pq in PAQUETES]
+    descripcion = guia["desc_seo"].format(precio=dinero(pq0["precio"]))
+    oferta = {"@type": "Offer", "name": "%s · 1 tarjeta" % p["nombre"], "price": pq0["precio"],
+              "priceCurrency": "MXN", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
+              "url": url_abs, "seller": {"@id": ID_ORG}, "shippingDetails": envio_schema(),
+              "hasMerchantReturnPolicy": devolucion_schema()}
     producto = {
         "@type": "Product", "@id": url_abs + "#producto", "name": p["nombre"], "url": url_abs,
         "description": p["desc"] + " " + p["detalle"],
-        "image": [DOMINIO + "/" + p["imagen"], DOMINIO + "/" + webp(p, 1200)], "sku": "TNFC-" + p["img"].split("-")[0].upper(), "mpn": "TNFC-" + p["img"].split("-")[0].upper(),
+        "image": [DOMINIO + "/" + imagen], "sku": "TNFC-" + p["img"].split("-")[0].upper(), "mpn": "TNFC-" + p["img"].split("-")[0].upper(),
         "brand": {"@type": "Brand", "name": MARCA}, "manufacturer": {"@id": ID_ORG},
         "category": "Tarjetas NFC > " + NOMBRE_CAT[p["cat"]], "mainEntityOfPage": {"@id": url_abs + "#webpage"},
         "audience": {"@type": "BusinessAudience", "audienceType": ", ".join(p["usos"])},
@@ -1181,17 +1189,15 @@ def generar_producto(p):
             {"@type": "PropertyValue", "name": "Mensualidades", "value": "No, pago único"},
             {"@type": "PropertyValue", "name": "Plataforma", "value": p["plataforma"]},
         ],
-        "offers": {"@type": "AggregateOffer", "priceCurrency": "MXN", "lowPrice": PAQUETES[0]["precio"], "highPrice": PAQUETES[-1]["precio"],
-                   "offerCount": len(PAQUETES), "availability": "https://schema.org/InStock", "url": url_abs, "seller": {"@id": ID_ORG},
-                   "offers": ofertas},
+        "offers": oferta,
         "isRelatedTo": [{"@id": DOMINIO + "/" + x["url"] + "#producto"} for x in relacionados],
     }
     if prom_total:
         producto["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": prom_total[0], "bestRating": 5, "worstRating": 1,
                                        "reviewCount": prom_total[1], "ratingCount": prom_total[1]}
     grafo = [nodo_org(), nodo_sitio()] + nodos_pagina(
-        p["url"], p["nombre"], descripcion, [("Inicio", ""), (NOMBRE_CAT[p["cat"]], "?categoria=" + p["cat"])], "ItemPage",
-        p["imagen"], {"mainEntity": {"@id": url_abs + "#producto"}}, palabras_clave_producto(p),
+        p["url"], p["nombre"], descripcion, [("Catálogo de tarjetas NFC", "")], "ItemPage",
+        imagen, {"mainEntity": {"@id": url_abs + "#producto"}}, palabras_clave_producto(p),
         [x["url"] for x in relacionados] + ["como-activar-nfc-celular.html", "envios-y-devoluciones.html"]) + [producto]
     grafo.append(nodo_faq(p["url"], guia["faq"]))
     grafo.append(nodo_howto(p["url"], "enlace", re.sub(r"<[^>]+>", "", guia["enlace"]["titulo"]),
@@ -1206,7 +1212,7 @@ def generar_producto(p):
         extra_meta += ('<meta property="og:video" content="%s/%s">\n<meta property="og:video:type" content="video/mp4">\n'
                        '<meta property="og:video:width" content="%d">\n<meta property="og:video:height" content="%d">\n'
                        % (DOMINIO, p["video"]["src"], p["video"]["ancho"], p["video"]["alto"]))
-    html = head(base, titulo, descripcion, p["url"], p["imagen"], grafo, "product", palabras_clave_producto(p),
+    html = head(base, titulo, descripcion, p["url"], imagen, grafo, "product", palabras_clave_producto(p), (1200, 1200),
                 img_alt="%s con chip NFC y código QR" % p["nombre"], extra_meta=extra_meta,
                 preload='<link rel="preload" as="image" href="%s%s" imagesrcset="%s" imagesizes="(max-width: 1024px) 100vw, 620px" fetchpriority="high">\n'
                         % (base, webp(p, 1200), srcset(base, p, (800, 1200))))
@@ -1251,7 +1257,7 @@ def generar_producto(p):
         </ul>
 
         <form id="form-compra" data-slug="{p['slug']}" novalidate>
-          <h2 class="titulo-linea">Compra más, ahorra más</h2>
+          <h2 class="titulo-linea">Elige tu paquete de tarjetas</h2>
           <fieldset class="paquetes">
             <legend class="solo-lectores">Elige tu paquete</legend>
             {''.join(paquetes)}
@@ -1400,25 +1406,47 @@ def faq_bloque(preguntas, titulo="Preguntas frecuentes"):
     return caja(icono("ayuda"), titulo, '<div class="caja__cuerpo acordeon">%s</div>' % items, ident="preguntas")
 
 
+FOTOS_GUIAS = {
+    "como-encontrar-enlace-resenas-google.html": "google-maps-celular",
+    "como-activar-nfc-celular.html": "pago-nfc-celular",
+}
+
+
 def pagina_ayuda(archivo, titulo_seo, descripcion, keywords, etiqueta, h1, intro, cuerpo, grafo_extra=(), faq=None,
-                 tipo="WebPage", imagen="imagenes/productos/google-nfc.png", img_dim=(2000, 2000), mas_ayuda=True, extra_meta="", preload=""):
+                 tipo="WebPage", imagen=None, img_dim=(1200, 1200), mas_ayuda=True, extra_meta="", preload="", actual="ayuda"):
     base = ""
-    nombre = dict(AYUDA)[archivo]
+    nombre = dict(AYUDA).get(archivo, h1)
     relacionados = [a for a, _ in AYUDA if a != archivo] + [PRODUCTOS[0]["url"]]
-    grafo = [nodo_org(), nodo_sitio()] + nodos_pagina(archivo, h1, descripcion, [("Inicio", "")], tipo, imagen, None, keywords, relacionados) + list(grafo_extra)
+    foto = FOTOS_GUIAS.get(archivo)
+    img_alt = h1
+    extra = None
+    figura = ""
+    if foto:
+        meta_foto = BLOG.IMAGENES[foto]
+        imagen = img_blog(foto)
+        img_dim = (meta_foto["ancho"], meta_foto["alto"])
+        img_alt = meta_foto["alt"]
+        id_foto = DOMINIO + "/" + archivo + "#imagen"
+        extra = {"primaryImageOfPage": {"@id": id_foto}, "image": {"@id": id_foto}}
+        grafo_extra = [*grafo_extra, nodo_imagen_blog(foto, id_foto)]
+        figura = "\n    " + figura_blog(foto, base, sizes="(max-width: 800px) 100vw, 760px", clase="figura-blog--guia")
+    grafo = [nodo_org(), nodo_sitio()] + nodos_pagina(
+        archivo, h1, descripcion, [("Inicio", "")], tipo, None if foto else imagen, extra, keywords, relacionados
+    ) + list(grafo_extra)
     if faq:
         grafo.append(nodo_faq(archivo, faq))
-    html = head(base, titulo_seo, descripcion, archivo, imagen, grafo, keywords=keywords, img_dim=img_dim, img_alt=h1, extra_meta=extra_meta, preload=preload)
+    html = head(base, titulo_seo, descripcion, archivo, imagen, grafo, keywords=keywords, img_dim=img_dim, img_alt=img_alt, extra_meta=extra_meta, preload=preload)
+    miga_ayuda = "\n          <li>Ayuda</li>" if actual == "ayuda" else ""
+    cierre_ayuda = "\n    " + caja_mas_ayuda() if mas_ayuda else ""
     html += f"""
 <body data-base="{base}">
-{header(base, "ayuda")}
+{header(base, actual)}
 <main id="contenido">
   <section class="cabecera-pagina">
     <div class="contenedor">
       <nav class="migas" aria-label="Migas de pan">
         <ol>
-          <li><a href="./">Inicio</a></li>
-          <li>Ayuda</li>
+          <li><a href="./">Inicio</a></li>{miga_ayuda}
           <li aria-current="page">{nombre}</li>
         </ol>
       </nav>
@@ -1428,9 +1456,8 @@ def pagina_ayuda(archivo, titulo_seo, descripcion, keywords, etiqueta, h1, intro
     </div>
   </section>
   <div class="contenedor pagina-ayuda">
-    {cuerpo}
-    {faq_bloque(faq) if faq else ""}
-    {caja_mas_ayuda() if mas_ayuda else ""}
+    {cuerpo}{figura}
+    {faq_bloque(faq) if faq else ""}{cierre_ayuda}
   </div>
 {seccion_blog(base, BLOG.ARTICULOS[:3], "Sigue aprendiendo en nuestro blog", "titulo-guias", gris=True)}
 </main>
@@ -1470,7 +1497,7 @@ def generar_ayuda():
     v = VIDEO_GOOGLE
     cuerpo = (
         caja(icono("nfc"), "Cómo funciona", (
-            '<div class="video-fila"><video class="video-vertical" src="%s" poster="%s" controls autoplay muted loop playsinline preload="auto" width="%d" height="%d" '
+            '<div class="video-fila"><video class="video-vertical" src="%s" poster="%s" controls playsinline preload="metadata" width="%d" height="%d" '
             'aria-label="%s"></video></div>%s' % (v["src"], v["poster"], v["ancho"], v["alto"], escape(v["nombre"]),
                                                 pasos_num("como-funciona", PASOS_USO))),
              "Tus clientes te califican en segundos: sin apps, sin buscar tu negocio y sin escribir enlaces.", ident="como-funciona")
@@ -1521,13 +1548,13 @@ def generar_ayuda():
         nodo_video("como-funciona.html", v),
     ]
     pagina_ayuda(
-        "como-funciona.html", "Cómo Funcionan las Tarjetas NFC para Reseñas | TarjetasNFC",
-        "Así funcionan las tarjetas NFC para reseñas: tu cliente acerca su celular, se abre tu perfil de Google y te califica en segundos. Envío gratis en México.",
+        "como-funciona.html", "Cómo funciona una tarjeta NFC para reseñas de Google",
+        "Mira en video cómo se abre el enlace de reseñas de Google con una tarjeta NFC. Aprende cuándo usar el código QR y qué datos necesitas para pedirla.",
         ["cómo funcionan las tarjetas nfc", "cómo funciona una tarjeta nfc", "tarjeta nfc para reseñas", "tarjeta nfc reseñas google",
          "qué es una tarjeta nfc", "tarjeta toca para reseñar", "tap to review méxico", "cómo conseguir reseñas en google",
          "más reseñas en google maps", "tarjeta nfc con código qr", "cómo pedir tarjeta nfc", "tarjetas nfc méxico", "tarjetas nfc para negocios"],
-        "Nuevas reseñas a un solo toque", "¿Cómo funcionan las tarjetas NFC?",
-        "Una tarjeta, un toque y una reseña nueva. Así es como TarjetasNFC ayuda a los negocios de México a crecer su reputación en Google.",
+        "Demostración en video", "Cómo funciona una tarjeta NFC para reseñas de Google",
+        "Mira cómo se abre el formulario de reseñas al acercar la tarjeta al celular. Tus clientes también pueden usar la cámara para escanear el QR.",
         cuerpo, grafo, faq, imagen=v["poster"], img_dim=(v["ancho"], v["alto"]),
         extra_meta=('<meta property="og:video" content="%s/%s">\n<meta property="og:video:secure_url" content="%s/%s">\n'
                     '<meta property="og:video:type" content="video/mp4">\n<meta property="og:video:width" content="%d">\n<meta property="og:video:height" content="%d">\n'
@@ -1578,8 +1605,8 @@ def generar_ayuda():
         ("¿Puedo usar el enlace en WhatsApp o en mis tickets?", "Sí. Puedes compartirlo en mensajes, correos, tickets y redes sociales. Google ofrece también un código QR descargable con el mismo enlace."),
     ]
     pagina_ayuda(
-        "como-encontrar-enlace-resenas-google.html", "Cómo Encontrar tu Enlace de Reseñas de Google | Guía",
-        "Guía paso a paso para obtener el enlace directo de reseñas de tu Perfil de Negocio de Google y compartirlo con tus clientes o programarlo en tu tarjeta NFC.",
+        "como-encontrar-enlace-resenas-google.html", "Cómo sacar tu enlace de reseñas de Google Maps",
+        "Encuentra la opción «Pedir reseñas» en tu Perfil de Negocio. Copia el enlace directo o descarga el QR para compartirlo con tus clientes.",
         ["enlace de reseñas de google", "link de reseñas google", "cómo obtener link de reseñas google", "cómo pedir reseñas en google",
          "perfil de negocio de google reseñas", "google my business reseñas link", "link para calificar en google", "enlace para dejar reseña en google",
          "cómo compartir enlace de reseñas google", "g.page reseñas", "tarjeta nfc reseñas google", "más reseñas en google maps"],
@@ -1589,7 +1616,7 @@ def generar_ayuda():
                             "Pasos para obtener el enlace directo de reseñas desde el Perfil de Negocio de Google.", PASOS_ENLACE_GOOGLE, "PT3M")], faq)
 
     # ---------------- Activar NFC ----------------
-    modelos = ["iPhone 7 y iPhone 7 Plus", "iPhone 8 y iPhone 8 Plus", "iPhone X, iPhone XS y iPhone XS Max", "iPhone XR, iPhone 11, iPhone 11 Pro y iPhone 11 Pro Max",
+    modelos = ["iPhone 7, iPhone 8 y iPhone X (lectura manual)", "iPhone XS, XS Max, XR y familia iPhone 11",
                "iPhone 12, iPhone 12 mini, iPhone 12 Pro y iPhone 12 Pro Max", "iPhone 13, iPhone 13 mini, iPhone 13 Pro y iPhone 13 Pro Max",
                "iPhone 14, iPhone 14 Plus, iPhone 14 Pro y iPhone 14 Pro Max", "iPhone 15, iPhone 15 Plus, iPhone 15 Pro y iPhone 15 Pro Max",
                "iPhone SE (2.ª y 3.ª generación)", "Y todos los modelos posteriores"]
@@ -1601,11 +1628,12 @@ def generar_ayuda():
             '</ul><p>Con esto listo, podrás aprovechar al máximo tu tarjeta TarjetasNFC. A continuación te explicamos cómo activar o encontrar el NFC en tu celular si hace falta.</p></div>'),
             ident="antes-de-empezar")
         + caja('<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>',
-               "Compatibilidad NFC en iPhone", (
-            '<div class="caja__cuerpo"><p>Todos los iPhone necesitan <b>iOS 13 o posterior</b> para ser compatibles con NFC. Estos son los iPhone compatibles:</p>'
+               "Cómo usar NFC en iPhone", (
+            '<div class="caja__cuerpo"><p>En iPhone XS, XR y modelos posteriores, como iPhone 12, 13, 14 y 15, la lectura de etiquetas NFC es automática con la pantalla encendida. Acerca el borde superior del iPhone a la tarjeta y toca la notificación.</p>'
+            '<p>Estos son algunos de los modelos que pueden leer etiquetas NFC:</p>'
             '<ul class="modelos">%s</ul>'
             '<p>En el iPhone, el lector NFC está en la parte superior del equipo: acerca la tarjeta a la parte de arriba del celular para activarla.</p>'
-            '<p>Del iPhone XS en adelante la lectura es automática con la pantalla encendida. En iPhone 7, 8 y X abre el Centro de control y toca «Lector de etiquetas NFC».</p></div>'
+            '<p>En iPhone 7, 8 y X, usa «Lector de etiquetas NFC» en el Centro de control si está disponible. Consulta la <a href="https://developer.apple.com/documentation/corenfc/adding-support-for-background-tag-reading">documentación de Apple sobre lectura automática de etiquetas</a>.</p></div>'
             % "".join("<li>%s</li>" % m for m in modelos)), ident="iphone")
         + caja('<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>',
                "Cómo activar el NFC en Android", pasos_num("android", PASOS_NFC_ANDROID),
@@ -1641,7 +1669,7 @@ def generar_ayuda():
     )
     faq = [
         ("¿Cómo sé si mi celular tiene NFC?", "En Android, busca «NFC» en los ajustes: si aparece la opción, tu celular lo tiene. Todos los iPhone desde el iPhone 7 incluyen NFC."),
-        ("¿Tengo que activar el NFC en iPhone?", "No. En iPhone el NFC viene activado siempre; solo acerca la parte superior del celular a la tarjeta con la pantalla encendida."),
+        ("¿Tengo que activar el NFC en iPhone?", "El iPhone XS, XR y los modelos posteriores leen etiquetas automáticamente con la pantalla encendida. En iPhone 7, 8 y X, usa el lector del Centro de control si está disponible."),
         ("¿La tarjeta NFC necesita batería?", "No. La tarjeta toma la energía del celular en el momento en que lo acercas, así que no necesita batería ni carga."),
         ("¿Qué hago si mi celular no tiene NFC?", "Escanea el código QR impreso en la tarjeta con la cámara de tu celular y se abrirá el mismo enlace."),
         ("¿El NFC gasta batería?", "El consumo del NFC es muy bajo. Puedes dejarlo encendido sin notar diferencia en la duración de la batería."),
@@ -1649,14 +1677,14 @@ def generar_ayuda():
         ("¿Dónde está el NFC en un Samsung?", "En la mayoría de los Samsung Galaxy está en Ajustes → Conexiones → NFC y pagos sin contacto."),
     ]
     pagina_ayuda(
-        "como-activar-nfc-celular.html", "Cómo Activar el NFC en tu Celular iPhone o Android | Guía",
-        "Aprende a activar el NFC en tu iPhone o Android, revisa los modelos compatibles y sigue nuestros consejos para leer tu tarjeta NFC al primer toque.",
+        "como-activar-nfc-celular.html", "Cómo activar NFC en iPhone y Android | Dónde está",
+        "¿Dónde está el NFC en tu iPhone 12, 13, 14 o 15? Aprende a leer una tarjeta con tu iPhone y encuentra el ajuste NFC en Samsung, Motorola y Xiaomi.",
         ["cómo activar nfc", "activar nfc android", "nfc iphone", "dónde está el nfc en mi celular", "cómo saber si mi celular tiene nfc",
          "iphone compatibles con nfc", "lector nfc iphone", "activar nfc samsung", "activar nfc motorola", "activar nfc xiaomi",
          "qué es nfc en el celular", "tarjeta nfc no funciona", "cómo leer una tarjeta nfc"],
-        "Guía de compatibilidad", "Cómo activar o encontrar el NFC en tu celular",
-        "Algunos celulares no traen el NFC activado de fábrica. Esta guía te ayuda a activarlo rápidamente, sobre todo si usas Android; en iPhone normalmente viene activado desde el inicio.",
-        cuerpo, [nodo_howto("como-activar-nfc-celular.html", "android", "Cómo activar el NFC en un celular Android",
+        "Guía de compatibilidad", "Cómo activar NFC en iPhone y Android",
+        'En <a href="#iphone">iPhone XS, XR y posteriores</a>, enciende la pantalla y acerca la tarjeta al borde superior del iPhone. En <a href="#android">Android</a>, busca «NFC» en Ajustes para activarlo.',
+        cuerpo + producto_mini(PRODUCTOS[0], ""), [nodo_howto("como-activar-nfc-celular.html", "android", "Cómo activar el NFC en un celular Android",
                             "Pasos para encender el NFC en Android y leer una tarjeta NFC.", PASOS_NFC_ANDROID, "PT1M")], faq)
 
     # ---------------- Envíos y devoluciones ----------------
@@ -1681,8 +1709,8 @@ def generar_ayuda():
             'Michoacán, Oaxaca, Chiapas y el resto del país. A zonas extendidas o de difícil acceso la paquetería puede tardar un poco más.</p>'
             '<h3>Seguimiento</h3><p>Te escribimos por correo para confirmar los datos de tu tarjeta antes de enviarla. Si tienes dudas sobre tu pedido, escríbenos con tu número de pedido por '
             '<a href="https://wa.me/%s" target="_blank" rel="noopener">WhatsApp</a> o a <a href="mailto:%s">%s</a>.</p>'
-            '<h3>Pedidos de mayoreo</h3><p>Para más de 10 tarjetas, franquicias o agencias, los tiempos de configuración pueden variar según el volumen. Te damos una fecha estimada al cotizar.</p></div>'
-            % (WHATSAPP, CORREO, CORREO)), "Así avanza tu pedido después de pagar.", ident="tiempos")
+            '<h3>Pedidos de mayoreo</h3><p>Para más de 10 tarjetas, franquicias o agencias, los tiempos de configuración pueden variar según el volumen. Te damos una fecha estimada al <a href="%s">cotizar tu pedido al mayoreo</a>.</p></div>'
+            % (WHATSAPP, CORREO, CORREO, MAYOREO)), "Así avanza tu pedido después de pagar.", ident="tiempos")
         + caja(icono("mexico"), "Exactitud de la dirección", (
             '<div class="caja__cuerpo"><p>Es indispensable que los datos de envío que nos compartas al confirmar tu pedido sean correctos y completos. '
             'No nos hacemos responsables por retrasos o pedidos no entregados a causa de direcciones incorrectas o incompletas.</p></div>'), ident="direccion")
@@ -1707,7 +1735,7 @@ def generar_ayuda():
         ("¿Puedo cambiar la dirección después de pagar?", "Escríbenos lo antes posible por WhatsApp o correo. Si tu pedido aún no sale, podemos actualizar la dirección."),
     ]
     pagina_ayuda(
-        "envios-y-devoluciones.html", "Envíos y Devoluciones | Envío Gratis a Todo México",
+        "envios-y-devoluciones.html", "Envíos y devoluciones de tarjetas NFC | TarjetasNFC",
         "Envío gratis a todo México en 3 a 5 días hábiles. Conoce los tiempos de procesamiento, qué hacer si tu pedido llega dañado y la política de devoluciones.",
         ["envío gratis méxico", "envíos tarjetas nfc", "política de envíos", "política de devoluciones", "tiempo de entrega tarjetas nfc",
          "envío a toda la república mexicana", "tarjetas nfc envío gratis", "devoluciones tarjetas nfc"],
@@ -1739,13 +1767,13 @@ def generar_ayuda():
             '<li><b>Antes de comprar:</b> qué tarjeta te conviene, cuántas necesitas y dónde colocarlas.</li>'
             '<li><b>Tu enlace:</b> te ayudamos a encontrar el enlace de reseñas de Google, de tu perfil o de tu tienda. Mira también la <a href="como-encontrar-enlace-resenas-google.html">guía del enlace de Google</a>.</li>'
             '<li><b>Tu pedido:</b> estado del envío, cambios de dirección o problemas con la entrega (<a href="envios-y-devoluciones.html">política de envíos</a>).</li>'
-            '<li><b>Mayoreo y agencias:</b> precios especiales para más de 10 tarjetas, franquicias y agencias de marketing.</li>'
+            f'<li><b>Mayoreo y agencias:</b> <a href="{MAYOREO}">cotiza más de 10 tarjetas NFC</a> para tu negocio, franquicia o agencia.</li>'
             '<li><b>Tarjetas con tu logo:</b> pregúntanos por diseños personalizados para tu marca.</li>'
             '</ul><p>Para una respuesta más rápida, escríbenos por WhatsApp con el nombre de tu negocio y, si ya compraste, tu número de pedido.</p></div>'),
         "Estos son los temas en los que más ayudamos a nuestros clientes.", ident="temas")
     pagina_ayuda(
-        "contacto.html", "Contacto | TarjetasNFC México – Tarjetas NFC para Reseñas",
-        "¿Dudas sobre tarjetas NFC o tu pedido? Escríbenos por WhatsApp, llámanos al %s o envía un correo a %s." % (TELEFONO, CORREO),
+        "contacto.html", "Contacto y atención a clientes | TarjetasNFC México",
+        "Escríbenos por WhatsApp o correo para elegir tu tarjeta NFC, encontrar tu enlace o resolver dudas sobre el envío de tu pedido.",
         ["contacto tarjetasnfc", "tarjetas nfc méxico contacto", "comprar tarjetas nfc whatsapp", "atención a clientes tarjetas nfc",
          "cotizar tarjetas nfc", "tarjetas nfc mayoreo", "tarjetas nfc tijuana"],
         "Contacto", "Estamos aquí para ayudarte",
@@ -1765,6 +1793,41 @@ NOMBRE_CAT_BLOG = dict(BLOG.CATEGORIAS_BLOG)
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 AUTOR_BLOG = "Equipo TarjetasNFC"
 PRODUCTO_POR_SLUG = {p["slug"]: p for p in PRODUCTOS}
+MODELOS_MAYOREO = [PRODUCTO_POR_SLUG[slug] for slug in (
+    "tarjeta-nfc-resenas-google", "tarjeta-nfc-whatsapp", "tarjeta-nfc-wifi",
+)]
+
+
+def generar_mayoreo():
+    mensaje = "Hola, quiero cotizar tarjetas NFC al mayoreo.\nCantidad: \nPlataforma o uso: \nSucursales: \nCódigo postal: "
+    cotizar = "https://wa.me/" + WHATSAPP + "?text=" + quote(mensaje)
+    tarjetas = "".join(tarjeta_producto(p, "") for p in MODELOS_MAYOREO)
+    opciones = caja(icono("caja"), "Modelos disponibles", '<div class="rejilla">' + tarjetas + '</div>',
+                    "Las fichas muestran el precio de tienda. Solicita una cotización para conocer tu precio por volumen.", ident="modelos")
+    datos = caja(icono("mensaje"), "Qué datos necesitamos para tu cotización", f"""
+      <div class="caja__cuerpo">
+        <ul>
+          <li><strong>Cantidad:</strong> dinos cuántas tarjetas necesitas en total y cuántas corresponden a cada sucursal.</li>
+          <li><strong>Enlaces:</strong> indica qué debe abrir cada grupo de tarjetas. Puedes tener un enlace de reseñas de Google distinto por sucursal o un número de WhatsApp compartido.</li>
+          <li><strong>Diseño:</strong> si quieres incluir el logotipo de tu negocio, indícalo al solicitar la cotización.</li>
+          <li><strong>Entrega:</strong> comparte el código postal y, si tienes una fecha límite, inclúyela en tu mensaje.</li>
+        </ul>
+        <p>Confirmamos el precio por volumen y el plazo estimado antes de tu pedido. El tiempo de configuración depende de la cantidad y del diseño.</p>
+      </div>
+      <div class="caja__botones">
+        <a class="btn btn--primario" href="{cotizar}" target="_blank" rel="noopener">{WA_SVG} Cotizar por WhatsApp</a>
+        <a class="btn btn--contorno" href="./#precios">Ver paquetes de hasta 10 tarjetas</a>
+      </div>""", ident="cotizacion")
+    pagina_ayuda(
+        MAYOREO, "Tarjetas NFC al mayoreo en México | TarjetasNFC",
+        "Cotiza más de 10 tarjetas NFC con QR para sucursales, franquicias o agencias. Configuramos cada lote con tus enlaces y enviamos a todo México.",
+        (), "Pedidos de más de 10 tarjetas", "Tarjetas NFC al mayoreo en México",
+        'Compra por volumen para sucursales, franquicias y agencias. Configuramos el chip NFC y el QR con los enlaces de cada negocio. <a href="#cotizacion">Solicita una cotización</a>.',
+        datos + opciones, faq=[
+            ("¿Pueden programar un enlace diferente por sucursal?", "Sí. Indica qué enlace corresponde a cada sucursal y cuántas tarjetas necesitas para cada una."),
+            ("¿Cómo compro 10 tarjetas o menos?", "Elige un modelo del catálogo y selecciona el paquete de 1, 2, 5 o 10 tarjetas en su ficha."),
+        ], imagen=webp(MODELOS_MAYOREO[0], 1200), mas_ayuda=False, actual="mayoreo",
+    )
 
 
 def fecha_larga(iso):
@@ -1791,11 +1854,10 @@ def producto_mini(p, base):
     return f"""<aside class="producto-mini" aria-label="Producto recomendado">
   <img src="{base}{webp(p, 400)}" alt="{escape(p['nombre'])}" width="96" height="96" loading="lazy">
   <div class="producto-mini__info">
-    <span class="producto-mini__eti">Producto recomendado</span>
     <a class="producto-mini__nombre" href="{base}{p['url']}">{escape(p['nombre'])}</a>
-    <span class="producto-mini__precio">Desde {dinero(PAQUETES[-1]['unidad'])} por tarjeta · Envío gratis</span>
+    <span class="producto-mini__precio">{dinero(PAQUETES[0]['precio'])} por 1 tarjeta · Envío gratis</span>
   </div>
-  <a class="btn btn--primario btn--sm" href="{base}{p['url']}">Ver tarjeta {icono("der", 16)}</a>
+  <a class="btn btn--primario btn--sm" href="{base}{p['url']}#form-compra">Ver precio y paquetes {icono("der", 16)}</a>
 </aside>"""
 
 
@@ -1902,7 +1964,7 @@ def generar_articulo(a):
                   '<meta property="article:section" content="%s">\n<meta property="article:author" content="%s">\n%s'
                   % (a["publicado"], FECHA_MOD, NOMBRE_CAT_BLOG[a["cat"]], AUTOR_BLOG,
                      "".join('<meta property="article:tag" content="%s">\n' % escape(k) for k in a["keywords"][:6])))
-    html = head(base, a["titulo_seo"], a["descripcion"], ruta, "imagenes/blog/%s.jpg" % a["imagen"], grafo, "article",
+    html = head(base, a["titulo_seo"], a["descripcion"], ruta, img_blog(a["imagen"]), grafo, "article",
                 a["keywords"], (im["ancho"], im["alto"]), im["alt"], extra_meta,
                 preload='<link rel="preload" as="image" href="%s%s" imagesrcset="%simagenes/blog/%s-800.webp 800w, %simagenes/blog/%s-1200.webp 1200w" '
                         'imagesizes="(max-width: 860px) 100vw, 760px" fetchpriority="high">\n'
@@ -1980,7 +2042,7 @@ def generar_articulo(a):
           <img src="{base}{webp(p0, 400)}" alt="{escape(p0['nombre'])}" width="400" height="400" loading="lazy">
           <strong>{escape(p0['nombre'])}</strong>
           <p>Configurada con tu enlace, con NFC y código QR. Pago único y envío gratis.</p>
-          <a class="btn btn--primario btn--bloque" href="{base}{p0['url']}">Ver tarjeta {icono("der", 18)}</a>
+          <a class="btn btn--primario btn--bloque" href="{base}{p0['url']}#form-compra">Ver precio y paquetes {icono("der", 18)}</a>
         </div>
       </aside>
     </div>
@@ -2015,13 +2077,14 @@ def generar_blog():
     url = DOMINIO + "/" + ruta
     for a in BLOG.ARTICULOS:
         generar_articulo(a)
-    titulo = "Blog de TarjetasNFC: Reseñas, Google Maps y Marketing Local"
-    descripcion = ("Guías prácticas para negocios en México: más reseñas en Google, aparecer en Google Maps, "
-                   "crecer en redes sociales y usar tarjetas NFC y códigos QR.")
+    titulo = "Guías de tarjetas NFC, reseñas y Google Maps para negocios"
+    descripcion = ("Aprende a pedir reseñas, compartir el Wi-Fi de tu negocio y elegir una tarjeta NFC con QR "
+                   "para tu restaurante, tienda o consultorio.")
+    destacado = BLOG.ARTICULOS[0]
     keywords = ["blog tarjetas nfc", "cómo conseguir reseñas en google", "seo local méxico", "marketing para negocios locales",
                 "google maps para negocios", "qué es nfc", "reseñas de google", "marketing para restaurantes"]
     grafo = [nodo_org(), nodo_sitio()] + nodos_pagina(
-        ruta, "Blog de TarjetasNFC", descripcion, [("Inicio", "")], "CollectionPage", None,
+        ruta, "Blog de TarjetasNFC", descripcion, [("Inicio", "")], "CollectionPage", img_blog(destacado["imagen"]),
         {"mainEntity": {"@id": url + "#blog"}}, keywords, ["blog/%s.html" % a["slug"] for a in BLOG.ARTICULOS])
     grafo.append({"@type": "Blog", "@id": url + "#blog", "name": "Blog de TarjetasNFC", "url": url, "description": descripcion,
                   "inLanguage": "es-MX", "publisher": {"@id": ID_ORG},
@@ -2031,11 +2094,10 @@ def generar_blog():
     grafo.append({"@type": "ItemList", "@id": url + "#articulos", "numberOfItems": len(BLOG.ARTICULOS),
                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": DOMINIO + "/blog/%s.html" % a["slug"], "name": a["titulo"]}
                                       for i, a in enumerate(BLOG.ARTICULOS)]})
-    destacado = BLOG.ARTICULOS[0]
     chips = '<button class="chip" type="button" data-blog-filtro="todas" aria-pressed="true">Todos</button>' + "".join(
         '<button class="chip" type="button" data-blog-filtro="%s" aria-pressed="false">%s</button>' % (c, n)
         for c, n in BLOG.CATEGORIAS_BLOG if any(a["cat"] == c for a in BLOG.ARTICULOS))
-    html = head(base, titulo, descripcion, ruta, "imagenes/blog/%s.jpg" % destacado["imagen"], grafo, keywords=keywords,
+    html = head(base, titulo, descripcion, ruta, img_blog(destacado["imagen"]), grafo, keywords=keywords,
                 img_dim=(BLOG.IMAGENES[destacado["imagen"]]["ancho"], BLOG.IMAGENES[destacado["imagen"]]["alto"]),
                 img_alt=BLOG.IMAGENES[destacado["imagen"]]["alt"])
     html += f"""
@@ -2096,9 +2158,9 @@ def guardar_fechas():
         fh.write("\n")
 
 
-def escribir(ruta, contenido):
-    if FECHA_MOD in contenido:
-        # La fecha solo avanza cuando cambia el contenido real de la página.
+def escribir(ruta, contenido, registrar_fecha=False):
+    if registrar_fecha or FECHA_MOD in contenido:
+        # La fecha solo avanza cuando cambia el contenido de la página o del sitemap.
         huella = hashlib.sha256(contenido.encode("utf-8")).hexdigest()
         previo = FECHAS.get(ruta)
         if not previo or previo["hash"] != huella:
@@ -2208,9 +2270,10 @@ def generar_llms():
               "- Compatibilidad: iPhone XS o posterior y Android con NFC; código QR para cualquier celular con cámara.",
               "- Contacto: WhatsApp/teléfono %s · %s" % (TELEFONO, CORREO), "",
               "## Tarjetas NFC"]
-    lineas += ["- [%s](%s/%s): %s" % (p["nombre"], DOMINIO, p["url"], GUIAS[p["slug"]]["desc_seo"]) for p in PRODUCTOS]
+    lineas += ["- [%s](%s/%s): %s" % (p["nombre"], DOMINIO, p["url"], p["desc"]) for p in PRODUCTOS]
     lineas += ["", "## Ayuda"]
     lineas += ["- [%s](%s/%s)" % (t, DOMINIO, a) for a, t in AYUDA]
+    lineas += ["- [Tarjetas NFC al mayoreo en México](%s/%s)" % (DOMINIO, MAYOREO)]
     lineas += ["", "## Blog"]
     lineas += ["- [%s](%s/blog/%s.html): %s" % (a["titulo"], DOMINIO, a["slug"], a["descripcion"]) for a in BLOG.ARTICULOS]
     escribir("llms.txt", "\n".join(lineas) + "\n")
@@ -2225,8 +2288,6 @@ def generar_manifest():
                   {"src": "/imagenes/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}],
     }, ensure_ascii=False, indent=2) + "\n")
 
-
-IMAGENES_AYUDA = {"como-funciona.html": [VIDEO_GOOGLE["poster"]]}
 
 XSL_SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:s="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -2250,26 +2311,23 @@ th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #e3e6ec;font-siz
 
 
 def generar_sitemap_robots():
-    """sitemap.xml (índice) -> sitemap-paginas.xml, sitemap-productos.xml y sitemap-videos.xml."""
+    """Genera el índice y los sitemaps de productos, páginas, blog y videos."""
     def fecha(ruta):
         archivo = ruta + "index.html" if ruta == "" or ruta.endswith("/") else ruta
-        return FECHAS.get(archivo, {}).get("fecha", HOY)
+        return FECHAS[archivo]["fecha"]
 
-    def url_xml(ruta, frecuencia, prioridad, imagenes=(), video=None):
-        loc = DOMINIO + "/" + ruta
-        partes = ["  <url>", "    <loc>%s</loc>" % loc,
-                  '    <xhtml:link rel="alternate" hreflang="es-MX" href="%s"/>' % loc,
-                  '    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % loc,
-                  "    <lastmod>%s</lastmod>" % fecha(ruta), "    <changefreq>%s</changefreq>" % frecuencia, "    <priority>%s</priority>" % prioridad]
-        for img in imagenes:
-            partes.append("    <image:image><image:loc>%s/%s</image:loc></image:image>" % (DOMINIO, img))
+    def url_xml(ruta, imagenes=(), video=None):
+        partes = ["  <url>", "    <loc>%s</loc>" % escape(DOMINIO + "/" + ruta),
+                  "    <lastmod>%s</lastmod>" % fecha(ruta)]
+        for img in dict.fromkeys(imagenes):
+            partes.append("    <image:image><image:loc>%s</image:loc></image:image>" % escape(DOMINIO + "/" + img))
         if video:
             partes += ["    <video:video>",
                        "      <video:thumbnail_loc>%s/%s</video:thumbnail_loc>" % (DOMINIO, video["poster"]),
                        "      <video:title>%s</video:title>" % escape(video["nombre"]),
                        "      <video:description>%s</video:description>" % escape(video["desc"]),
                        "      <video:content_loc>%s/%s</video:content_loc>" % (DOMINIO, video["src"]),
-                       "      <video:duration>18</video:duration>",
+                       "      <video:duration>%s</video:duration>" % video["duracion"][2:-1],
                        "      <video:publication_date>%sT12:00:00-06:00</video:publication_date>" % PUBLICADO,
                        "      <video:family_friendly>yes</video:family_friendly>",
                        "      <video:requires_subscription>no</video:requires_subscription>",
@@ -2280,30 +2338,34 @@ def generar_sitemap_robots():
         partes.append("  </url>")
         return "\n".join(partes)
 
+    def imagenes_articulo(articulo):
+        ruta = os.path.join(RAIZ, "herramientas", "blog", articulo["slug"] + ".html")
+        with open(ruta, encoding="utf-8") as fuente:
+            claves = re.findall(r"<!--img:([\w-]+)-->", fuente.read())
+        return [img_blog(clave) for clave in [articulo["imagen"], *claves]]
+
+    imagenes_ayuda = {archivo: [img_blog(foto)] for archivo, foto in FOTOS_GUIAS.items()}
+    imagenes_ayuda["como-funciona.html"] = [VIDEO_GOOGLE["poster"]]
     cabecera = ('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n'
-                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"\n'
-                '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n')
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" %s>\n')
     hijos = {
-        "sitemap-paginas.xml": [url_xml("", "daily", "1.0", [webp(p, 1200) for p in PRODUCTOS])]
-                               + [url_xml(a, "monthly", "0.6", IMAGENES_AYUDA.get(a, ())) for a, _ in AYUDA]
-                               + [url_xml("blog/", "weekly", "0.7", [img_blog(a["imagen"]) for a in BLOG.ARTICULOS])]
-                               + [url_xml("blog/%s.html" % a["slug"], "monthly", "0.7", [img_blog(a["imagen"])]
-                                          + [img_blog(k) for k in re.findall(r"<!--img:([\w-]+)-->", open(os.path.join(RAIZ, "herramientas", "blog", a["slug"] + ".html"), encoding="utf-8").read()) if k != a["imagen"]])
-                                  for a in BLOG.ARTICULOS],
-        "sitemap-productos.xml": [url_xml(p["url"], "weekly", "0.9", [webp(p, 1200)] + ([p["video"]["poster"]] if p.get("video") else []))
-                                  for p in PRODUCTOS],
-        "sitemap-videos.xml": [url_xml(p["url"], "weekly", "0.9", (), p["video"]) for p in PRODUCTOS if p.get("video")]
-                              + [url_xml("como-funciona.html", "monthly", "0.6", (), VIDEO_GOOGLE)],
+        "sitemap-productos.xml": [url_xml(p["url"], [webp(p, 1200)]) for p in PRODUCTOS],
+        "sitemap-paginas.xml": [url_xml("", [webp(p, 1200) for p in PRODUCTOS])]
+                               + [url_xml(a, imagenes_ayuda.get(a, ())) for a, _ in AYUDA]
+                               + [url_xml(MAYOREO, [webp(p, 1200) for p in MODELOS_MAYOREO])],
+        "sitemap-blog.xml": [url_xml("blog/", [img_blog(a["imagen"]) for a in BLOG.ARTICULOS])]
+                            + [url_xml("blog/%s.html" % a["slug"], imagenes_articulo(a)) for a in BLOG.ARTICULOS],
+        "sitemap-videos.xml": [url_xml("como-funciona.html", video=VIDEO_GOOGLE)],
     }
-    rutas_hijo = {"sitemap-paginas.xml": [""] + [a for a, _ in AYUDA] + ["blog/"] + ["blog/%s.html" % a["slug"] for a in BLOG.ARTICULOS], "sitemap-productos.xml": [p["url"] for p in PRODUCTOS],
-                  "sitemap-videos.xml": [p["url"] for p in PRODUCTOS if p.get("video")] + ["como-funciona.html"]}
     for nombre, urls in hijos.items():
-        escribir(nombre, cabecera + "\n".join(urls) + "\n</urlset>\n")
+        namespace = ('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"' if nombre == "sitemap-videos.xml"
+                     else 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"')
+        escribir(nombre, cabecera % namespace + "\n".join(urls) + "\n</urlset>\n", registrar_fecha=True)
     indice = ['<?xml version="1.0" encoding="UTF-8"?>', '<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>',
               '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for nombre in hijos:
         indice.append("  <sitemap>\n    <loc>%s/%s</loc>\n    <lastmod>%s</lastmod>\n  </sitemap>"
-                      % (DOMINIO, nombre, max(fecha(x) for x in rutas_hijo[nombre])))
+                      % (DOMINIO, nombre, fecha(nombre)))
     indice.append("</sitemapindex>\n")
     escribir("sitemap.xml", "\n".join(indice))
     escribir("sitemap.xsl", XSL_SITEMAP)
@@ -2320,6 +2382,7 @@ if __name__ == "__main__":
     for prod in PRODUCTOS:
         generar_producto(prod)
     generar_ayuda()
+    generar_mayoreo()
     generar_blog()
     generar_gracias()
     generar_404()

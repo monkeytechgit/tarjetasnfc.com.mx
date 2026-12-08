@@ -19,8 +19,8 @@ Claves:
 GUIAS = {
     # ------------------------------------------------------------------ GOOGLE
     "tarjeta-nfc-resenas-google": {
-        "titulo_seo": "Tarjeta NFC para Reseñas de Google con QR | Envío Gratis",
-        "desc_seo": "Consigue más reseñas en Google Maps: tu cliente acerca su celular y se abre tu ventana de reseñas. NFC + QR, pago único desde {desde} y envío gratis.",
+        "titulo_seo": "Tarjeta NFC para reseñas de Google con código QR",
+        "desc_seo": "Abre el enlace de reseñas de tu negocio en Google con un toque o al escanear el QR. Pide tu tarjeta configurada por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para reseñas de Google: la forma más rápida de juntar estrellas",
         "intro": [
             "Casi todos tus clientes nuevos te van a buscar en Google antes de visitarte. Según la <a href=\"https://www.brightlocal.com/research/local-consumer-review-survey/\" target=\"_blank\" rel=\"noopener\">encuesta 2026 de BrightLocal</a>, el <strong>97%</strong> de los consumidores lee reseñas de negocios locales, el <strong>47%</strong> no usaría un negocio con menos de 20 reseñas y el <strong>74%</strong> busca opiniones de los últimos tres meses. Es decir: no basta con tener buenas reseñas, necesitas reseñas <em>constantes</em>.",
@@ -68,8 +68,8 @@ GUIAS = {
 
     # --------------------------------------------------------------- INSTAGRAM
     "tarjeta-nfc-instagram": {
-        "titulo_seo": "Tarjeta NFC para Instagram con QR | Gana Seguidores",
-        "desc_seo": "Gana seguidores en Instagram con un toque: la tarjeta NFC con QR abre tu perfil para que te sigan al instante. Pago único desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC para Instagram con QR | Comparte tu perfil",
+        "desc_seo": "Haz que tus clientes encuentren tu Instagram en el mostrador o en eventos. Compra tu tarjeta NFC con QR por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para Instagram: convierte clientes en seguidores",
         "intro": [
             "Tus mejores seguidores potenciales no están en un anuncio: ya están en tu local. Probaron tu producto, conocieron tu servicio y les gustó. El reto es que te sigan antes de irse, y para eso hay que quitar los obstáculos: deletrear tu usuario, buscarlo entre cuentas parecidas, encontrar el botón correcto.",
@@ -115,8 +115,8 @@ GUIAS = {
 
     # ---------------------------------------------------------------- FACEBOOK
     "tarjeta-nfc-facebook": {
-        "titulo_seo": "Tarjeta NFC para Facebook con QR | Seguidores y Likes",
-        "desc_seo": "Tarjeta NFC con QR que abre la página de Facebook de tu negocio para ganar seguidores y recomendaciones en un toque. Desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC para Facebook | Tu página en un toque",
+        "desc_seo": "Comparte la página de Facebook de tu negocio en un toque para recibir seguidores y recomendaciones. Con QR, {precio} y envío gratis.",
         "h2": "Tarjeta NFC para Facebook: más seguidores y recomendaciones para tu página",
         "intro": [
             "En México, Facebook sigue siendo uno de los lugares donde más personas buscan y recomiendan negocios locales: la fonda de confianza, el taller del barrio, el gimnasio de la colonia. En la encuesta 2026 de BrightLocal, Facebook y Google aparecen como las fuentes más comunes de recomendaciones locales.",
@@ -162,8 +162,8 @@ GUIAS = {
 
     # ------------------------------------------------------------------ TIKTOK
     "tarjeta-nfc-tiktok": {
-        "titulo_seo": "Tarjeta NFC para TikTok con QR | Gana Seguidores",
-        "desc_seo": "Tu perfil de TikTok en un toque: la tarjeta NFC con QR hace que te sigan y vean tus videos. Para negocios y creadores. Desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC para TikTok con QR | Comparte tus videos",
+        "desc_seo": "Lleva a tus clientes directo a tu perfil de TikTok, en tienda o en eventos. Pide tu tarjeta con NFC y QR por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para TikTok: que te sigan antes de salir por la puerta",
         "intro": [
             "TikTok se volvió el escaparate de muchos negocios mexicanos: taquerías que se hacen virales, tiendas que venden por live y creadores que construyen comunidad con videos cortos. Pero cuando un cliente te conoce en persona, buscarte en la app con el usuario exacto es un paso que casi nadie da.",
@@ -209,8 +209,8 @@ GUIAS = {
 
     # ---------------------------------------------------------------- WHATSAPP
     "tarjeta-nfc-whatsapp": {
-        "titulo_seo": "Tarjeta NFC para WhatsApp con QR | Chat sin Guardar Número",
-        "desc_seo": "Abre un chat de WhatsApp con tu negocio sin guardar el número: ideal para pedidos, citas y cotizaciones. Tarjeta NFC + QR desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC para WhatsApp Business con código QR",
+        "desc_seo": "Tus clientes abren un chat para hacer pedidos, agendar citas o cotizar sin guardar tu número. Pídela por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para WhatsApp: tus clientes te escriben sin guardar tu número",
         "intro": [
             "En México, WhatsApp es el canal de ventas de miles de negocios: pedidos, cotizaciones, citas y atención a clientes pasan por ahí. Pero para escribirte, el cliente tiene que guardar tu número, abrir la app, buscarte y empezar la conversación. Muchos se quedan a la mitad.",
@@ -256,8 +256,8 @@ GUIAS = {
 
     # -------------------------------------------------------------------- WIFI
     "tarjeta-nfc-wifi": {
-        "titulo_seo": "Tarjeta NFC y QR para Wi‑Fi | Conecta sin Contraseña",
-        "desc_seo": "Tus clientes se conectan a tu Wi‑Fi con un toque, sin dictar la contraseña. Ideal para cafeterías, hoteles y oficinas. Desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC y QR para compartir Wi-Fi con clientes",
+        "desc_seo": "Comparte el Wi-Fi de tu cafetería, hotel u oficina sin dictar la contraseña. Recibe tu tarjeta configurada por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para Wi‑Fi: conecta a tus clientes sin dictar contraseñas",
         "intro": [
             "«¿Cuál es la clave del Wi‑Fi?» es probablemente la pregunta que más repite tu equipo. Dictar una contraseña larga, con mayúsculas y símbolos, quita tiempo y casi siempre termina en un «no me deja».",
@@ -303,8 +303,8 @@ GUIAS = {
 
     # ------------------------------------------------------------- TRIPADVISOR
     "tarjeta-nfc-resenas-tripadvisor": {
-        "titulo_seo": "Tarjeta NFC para Reseñas de TripAdvisor con QR | México",
-        "desc_seo": "Lleva a huéspedes y comensales directo a tu ficha de TripAdvisor para que dejen su opinión en segundos. Ideal para turismo. Desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC y QR para reseñas en Tripadvisor",
+        "desc_seo": "Lleva a tus huéspedes o comensales a tu perfil de Tripadvisor para que dejen su opinión. Compra tu tarjeta por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para TripAdvisor: más opiniones de viajeros",
         "intro": [
             "En destinos turísticos como Cancún, Tulum, Oaxaca, San Miguel de Allende o Los Cabos, muchos viajeros eligen dónde comer, dormir y qué tour tomar consultando TripAdvisor. Tu posición en el listado de tu destino depende en buena parte de la cantidad, la calidad y lo recientes que sean tus opiniones.",
@@ -350,8 +350,8 @@ GUIAS = {
 
     # ------------------------------------------------------------------ AIRBNB
     "tarjeta-nfc-resenas-airbnb": {
-        "titulo_seo": "Tarjeta NFC para Airbnb con QR | Reseñas de Huéspedes",
-        "desc_seo": "Recuerda a tus huéspedes calificar su estancia y volver a reservar: la tarjeta NFC con QR abre tu anuncio de Airbnb. Desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC para Airbnb con QR | Comparte tu anuncio",
+        "desc_seo": "Deja tu anuncio de Airbnb al alcance de tus huéspedes con un toque o al escanear el QR. Compra tu tarjeta por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para Airbnb: mejores calificaciones y huéspedes que regresan",
         "intro": [
             "En Airbnb, las calificaciones lo son todo: influyen en cuántas personas reservan tu espacio y en la confianza que generas frente a otros anuncios de la zona. Pero muchos huéspedes se van sin calificar, o lo dejan para después y se les olvida.",
@@ -397,8 +397,8 @@ GUIAS = {
 
     # --------------------------------------------------------------- UBER EATS
     "tarjeta-nfc-uber-eats": {
-        "titulo_seo": "Tarjeta NFC para Uber Eats con QR | Más Pedidos",
-        "desc_seo": "Abre tu restaurante en Uber Eats con un toque para que tus clientes vuelvan a pedir a domicilio. Tarjeta NFC + QR desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC para Uber Eats con QR | Abre tu menú",
+        "desc_seo": "Haz que tus clientes vuelvan a pedir en Uber Eats con un toque o escaneando el QR que abre tu restaurante. Pídela por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para Uber Eats: convierte visitas en pedidos a domicilio",
         "intro": [
             "El cliente que comió en tu restaurante y le gustó es el que más probabilidades tiene de pedirte a domicilio. El problema es que, cuando abre la app de delivery en su casa, ve cientos de opciones y no siempre se acuerda de tu nombre.",
@@ -444,8 +444,8 @@ GUIAS = {
 
     # ------------------------------------------------------------------- RAPPI
     "tarjeta-nfc-rappi": {
-        "titulo_seo": "Tarjeta NFC para Rappi con QR | Más Pedidos a Domicilio",
-        "desc_seo": "Abre tu tienda o restaurante en Rappi con un toque para que tus clientes vuelvan a pedir a domicilio. Tarjeta NFC + QR desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC para Rappi con QR | Comparte tu tienda",
+        "desc_seo": "Lleva a tus clientes a tu restaurante o tienda en Rappi al tocar la tarjeta o escanear el QR. Pídela por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para Rappi: clientes que vuelven a pedir",
         "intro": [
             "Rappi no es solo comida: farmacias, florerías, tiendas de conveniencia y supermercados de barrio venden a domicilio con la plataforma. En todos los casos, el cliente que ya te compró en persona es el más fácil de convertir en cliente recurrente.",
@@ -491,8 +491,8 @@ GUIAS = {
 
     # ---------------------------------------------------------------- LINKEDIN
     "tarjeta-nfc-linkedin": {
-        "titulo_seo": "Tarjeta de Presentación NFC para LinkedIn con QR",
-        "desc_seo": "Comparte tu perfil de LinkedIn con un toque en juntas, congresos y entrevistas. Tarjeta de presentación NFC + QR sin mensualidades, desde {desde}.",
+        "titulo_seo": "Tarjeta de presentación NFC para LinkedIn con QR",
+        "desc_seo": "Comparte tu perfil profesional en juntas, ferias o congresos con una tarjeta NFC y QR para LinkedIn. Cómprala por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para LinkedIn: tu tarjeta de presentación digital",
         "intro": [
             "Las tarjetas de presentación de papel terminan en un cajón: se pierden, se desactualizan y obligan a la otra persona a capturar tus datos a mano. En un congreso o una junta, lo que de verdad quieres es que te agreguen en LinkedIn antes de despedirse.",
@@ -538,8 +538,8 @@ GUIAS = {
 
     # ----------------------------------------------------------------- YOUTUBE
     "tarjeta-nfc-youtube": {
-        "titulo_seo": "Tarjeta NFC para YouTube con QR | Más Suscriptores",
-        "desc_seo": "Consigue suscriptores con un toque: la tarjeta NFC con QR abre tu canal de YouTube. Para creadores, escuelas y marcas. Desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC para YouTube con QR | Comparte tu canal",
+        "desc_seo": "Comparte tu canal de YouTube en clases, ferias o eventos con un toque o al escanear el QR. Compra tu tarjeta por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para YouTube: suscriptores en un toque",
         "intro": [
             "Si haces tutoriales, clases, música, reseñas o contenido de tu negocio en YouTube, cada persona que te conoce en persona es un suscriptor potencial. Pero «búscame en YouTube» casi nunca funciona: hay canales con nombres parecidos y el interés se enfría en minutos.",
@@ -585,8 +585,8 @@ GUIAS = {
 
     # ----------------------------------------------------------------- SPOTIFY
     "tarjeta-nfc-spotify": {
-        "titulo_seo": "Tarjeta NFC para Spotify con QR | Música y Podcast",
-        "desc_seo": "Abre tu perfil de artista, canción, playlist o podcast en Spotify con un toque. Para músicos, DJs y negocios. Tarjeta NFC + QR desde {desde}.",
+        "titulo_seo": "Tarjeta NFC para Spotify con QR | Comparte tu música",
+        "desc_seo": "Comparte tu canción, playlist o podcast de Spotify con un toque. Pide tu tarjeta programada con tu enlace por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para Spotify: que tu música suene en más celulares",
         "intro": [
             "Si eres músico, DJ o podcaster, cada presentación en vivo es una oportunidad para ganar oyentes. Pero entre el ruido del lugar y los nombres parecidos, pocas personas logran encontrarte en Spotify después del show.",
@@ -632,8 +632,8 @@ GUIAS = {
 
     # ------------------------------------------------------------------ TWITCH
     "tarjeta-nfc-twitch": {
-        "titulo_seo": "Tarjeta NFC para Twitch con QR | Streamers y Esports",
-        "desc_seo": "Gana seguidores en Twitch en torneos, convenciones y eventos gamer: la tarjeta NFC con QR abre tu canal en un toque. Desde {desde}, envío gratis.",
+        "titulo_seo": "Tarjeta NFC para Twitch con QR | Comparte tu canal",
+        "desc_seo": "Comparte tu canal de Twitch en torneos y eventos con un toque o escaneando el QR. Pide tu tarjeta por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para Twitch: haz crecer tu comunidad fuera de línea",
         "intro": [
             "La comunidad de un streamer también se construye en persona: torneos, convenciones, cafés gamer y meetups. Ahí conoces a personas que comparten tus gustos y que podrían convertirse en espectadores fieles, pero dictar el nombre de tu canal entre el ruido no funciona.",
@@ -679,8 +679,8 @@ GUIAS = {
 
     # -------------------------------------------------------------------- KICK
     "tarjeta-nfc-kick": {
-        "titulo_seo": "Tarjeta NFC para Kick con QR | Seguidores para Streamers",
-        "desc_seo": "Abre tu canal de Kick en un toque y gana seguidores en eventos, meetups y colaboraciones. Tarjeta NFC + QR sin mensualidades, desde {desde}.",
+        "titulo_seo": "Tarjeta NFC y QR para compartir tu canal de Kick",
+        "desc_seo": "Abre tu canal de Kick desde una tarjeta para tus eventos y colaboraciones. La configuramos con tu enlace por {precio}, con envío gratis.",
         "h2": "Tarjeta NFC para Kick: nuevos espectadores para tus streams",
         "intro": [
             "Kick ganó popularidad entre streamers de habla hispana y muchas comunidades se mueven entre transmisiones en vivo y eventos presenciales. Cada meetup o colaboración es una oportunidad para sumar seguidores, siempre que encontrarte sea fácil.",

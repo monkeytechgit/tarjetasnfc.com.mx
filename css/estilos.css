@@ -244,6 +244,7 @@ svg { flex-shrink: 0; }
 .catalogo__encabezado { display: flex; align-items: center; justify-content: space-between; gap: 16px 48px; margin-bottom: 28px; }
 .catalogo__encabezado h1 { font-size: var(--t-3xl); margin: 0; flex: 1 1 520px; max-width: 760px; }
 .catalogo__encabezado p { color: var(--texto-suave); font-size: var(--t-base); margin: 0; flex: 0 1 460px; text-align: right; }
+.catalogo__encabezado p a, .cabecera-pagina p a { color: var(--azul); text-decoration: underline; text-underline-offset: 2px; }
 #catalogo { padding-top: clamp(32px, 4vw, 56px); }
 .catalogo__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -824,6 +825,7 @@ body.bloqueado { overflow: hidden; }
 .figura-blog figcaption { margin-top: 10px; font-size: var(--t-xs); color: var(--texto-suave); line-height: 1.5; }
 .figura-blog figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 .figura-blog--portada { margin: 0; }
+.figura-blog--guia { width: 100%; max-width: 760px; margin: 0 auto; }
 .figura-blog--portada img { aspect-ratio: 16 / 9; object-fit: cover; box-shadow: var(--sombra); }
 .prosa .figura-blog img { max-height: 620px; object-fit: cover; }
 
@@ -877,7 +879,6 @@ body.bloqueado { overflow: hidden; }
 .producto-mini { display: flex; align-items: center; gap: 16px; margin: 1.6em 0; padding: 16px; border: 1px solid var(--azul-borde); border-radius: var(--r); background: var(--fondo-alt); }
 .producto-mini img { width: 80px; height: 80px; border-radius: 12px; background: #fff; flex-shrink: 0; object-fit: cover; }
 .producto-mini__info { flex: 1; min-width: 0; display: grid; gap: 2px; line-height: 1.4; }
-.producto-mini__eti { font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--azul); }
 .prosa .producto-mini__nombre { color: var(--tinta); font-weight: 700; text-decoration: none; }
 .prosa .producto-mini__nombre:hover { color: var(--azul); }
 .producto-mini__precio { font-size: var(--t-sm); color: var(--texto-suave); }
